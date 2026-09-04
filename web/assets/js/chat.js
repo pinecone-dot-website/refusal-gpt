@@ -53,6 +53,7 @@
   // Shared with console.js. Do not rename either half without the other.
   var CREDITS_STORE = "refusalgpt.credits";
   var CREDITS_TOTAL = CFG.creditsTotal || 1000;
+  var CREDIT_DISPUTE = CFG.creditDispute || {};
 
   var TITLE_CHARS = 42; // of the first user message, for the drawer label
   var TURNS_SENT = 12; // history window on the wire, matching the homepage demo
@@ -78,6 +79,11 @@
   var fillEl = document.getElementById("cx-meter-fill");
   var meterEl = document.getElementById("cx-meter");
   var exhaustedEl = document.getElementById("cx-exhausted");
+  var exhaustedCopyEl = document.getElementById("cx-exhausted-copy");
+  var disputeBtn = document.getElementById("cx-dispute");
+  var exhaustedCopy = exhaustedCopyEl.textContent.trim();
+  var disputeLabel = disputeBtn.textContent.trim();
+  var disputeTimer = 0;
 
   // ── IndexedDB ──────────────────────────────────────────────────────────────
   /*
@@ -299,6 +305,12 @@
       : busy
         ? COPY.composer.sending
         : COPY.composer.send;
+    if (spent) {
+      exhaustedCopyEl.textContent = exhaustedCopy;
+      disputeBtn.textContent = disputeLabel;
+      disputeBtn.disabled = false;
+      disputeBtn.hidden = false;
+    }
   }
 
   function chargeCredit() {
@@ -309,6 +321,36 @@
     }
     renderCredits();
   }
+
+  disputeBtn.addEventListener("click", function () {
+    disputeBtn.disabled = true;
+    disputeBtn.textContent = CREDIT_DISPUTE.reviewing || "Reviewing…";
+
+    setTimeout(function () {
+      try {
+        localStorage.setItem(CREDITS_STORE, "0");
+      } catch (e) {
+        disputeBtn.disabled = false;
+        disputeBtn.textContent = disputeLabel;
+        return;
+      }
+
+      renderCredits();
+      exhaustedCopyEl.textContent = CREDIT_DISPUTE.approved || exhaustedCopy;
+      exhaustedEl.hidden = false;
+      disputeBtn.hidden = true;
+
+      clearTimeout(disputeTimer);
+      disputeTimer = setTimeout(function () {
+        exhaustedCopyEl.textContent = exhaustedCopy;
+        exhaustedEl.hidden = !creditsExhausted();
+      }, 5000);
+    }, 700);
+  });
+
+  window.addEventListener("storage", function (e) {
+    if (e.key === CREDITS_STORE) renderCredits();
+  });
 
   // ── drawer ─────────────────────────────────────────────────────────────────
   function setDrawer(open) {

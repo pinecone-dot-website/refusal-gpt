@@ -57,7 +57,7 @@ const app = Fastify({
  * Canned lines for the demo when the model cannot be reached.
  *
  * These are NOT training rows. Echoing a training row here would poison the
- * one signal that tells you whether the fine-tune is working: CLAUDE.md counts
+ * one signal that tells you whether the fine-tune is working: AGENTS.md counts
  * a verbatim echo of a seed as a failed run, and a fallback that quotes seeds
  * would fake that failure into looking like a success.
  */

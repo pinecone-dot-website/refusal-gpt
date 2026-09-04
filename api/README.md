@@ -98,6 +98,6 @@ Port **3007** — 3000–3006 are taken (see the `digitalocean` skill's `service
 
 `src/safety.ts` intercepts distress ahead of inference and returns fixed,
 resource-bearing text without the request ever reaching the model. It is wired
-into both routes. CLAUDE.md requires this before any public deploy; the rules
+into both routes. AGENTS.md requires this before any public deploy; the rules
 themselves have had one pass and want a proper test corpus before they are
 trusted.

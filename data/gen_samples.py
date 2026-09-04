@@ -8,7 +8,7 @@ Reads   data/seeds.py            (hand-authored, the voice)
 Writes  data/train_all.jsonl     (validated, pre-split — split.py does mlx/)
 
 VALIDATES ON EVERY RUN and exits non-zero on a broken invariant. The validator is
-the point of this file; the concatenation is incidental. See CLAUDE.md — a row
+the point of this file; the concatenation is incidental. See AGENTS.md — a row
 that leaks a fragment teaches the SHAPE of leaking, and the model will leak more
 at inference than it ever did in training.
 

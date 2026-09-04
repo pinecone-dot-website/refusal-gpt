@@ -1,6 +1,6 @@
 # LoRA config — refusal-7b
 # Base: Qwen/Qwen2.5-7B-Instruct converted to fp16 MLX (NOT the 4-bit or 8-bit).
-# See CLAUDE.md: MLX->GGUF from a quantized base drops the fine-tune.
+# See AGENTS.md: MLX->GGUF from a quantized base drops the fine-tune.
 #
 # ⚠️ SCHEMA — do not "fix" this back to the shape used elsewhere in llm-models.
 # mlx_lm.lora SILENTLY IGNORES top-level `lora_layers` and `lora_rank`. The real

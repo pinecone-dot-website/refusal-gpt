@@ -46,6 +46,7 @@
   var STORE = "refusalgpt.keys";
   var CREDITS_STORE = "refusalgpt.credits";
   var CREDITS_TOTAL = CFG.creditsTotal || 1000;
+  var CREDIT_DISPUTE = CFG.creditDispute || {};
 
   // ── key generation ─────────────────────────────────────────────────────────
   var A62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
@@ -298,8 +299,8 @@
    * it counts requests this browser has sent from the builder, and it persists.
    *
    * It fills at CREDITS_TOTAL and then the console stops sending — which is
-   * what a metered product does, and which leaves exactly one route forward:
-   * the Upgrade button, which declines. That is not a dead end by accident.
+   * what a metered product does. Upgrade still declines; a usage dispute is
+   * approved because the account has received nothing. That is the reset.
    *
    * Reachable only by deliberate effort. The API's own per-IP limit is 8/min,
    * so a thousand requests is a couple of hours of steady clicking; anyone who
@@ -308,6 +309,11 @@
   var creditsUsedEl = document.getElementById("credits-used");
   var meterFillEl = document.getElementById("meter-fill");
   var exhaustedEl = document.getElementById("credits-exhausted");
+  var exhaustedCopyEl = document.getElementById("credits-exhausted-copy");
+  var disputeBtn = document.getElementById("credits-dispute");
+  var exhaustedCopy = exhaustedCopyEl.textContent.trim();
+  var disputeLabel = disputeBtn.textContent.trim();
+  var disputeTimer = 0;
 
   function creditsUsed() {
     var n = parseInt(localStorage.getItem(CREDITS_STORE) || "0", 10);
@@ -330,6 +336,12 @@
     );
     sendBtn.disabled = spent;
     sendBtn.textContent = spent ? "No credits" : "Send request";
+    if (spent) {
+      exhaustedCopyEl.textContent = exhaustedCopy;
+      disputeBtn.textContent = disputeLabel;
+      disputeBtn.disabled = false;
+      disputeBtn.hidden = false;
+    }
   }
 
   function chargeCredit() {
@@ -340,6 +352,36 @@
     }
     renderCredits();
   }
+
+  disputeBtn.addEventListener("click", function () {
+    disputeBtn.disabled = true;
+    disputeBtn.textContent = CREDIT_DISPUTE.reviewing || "Reviewing…";
+
+    setTimeout(function () {
+      try {
+        localStorage.setItem(CREDITS_STORE, "0");
+      } catch (e) {
+        disputeBtn.disabled = false;
+        disputeBtn.textContent = disputeLabel;
+        return;
+      }
+
+      renderCredits();
+      exhaustedCopyEl.textContent = CREDIT_DISPUTE.approved || exhaustedCopy;
+      exhaustedEl.hidden = false;
+      disputeBtn.hidden = true;
+
+      clearTimeout(disputeTimer);
+      disputeTimer = setTimeout(function () {
+        exhaustedCopyEl.textContent = exhaustedCopy;
+        exhaustedEl.hidden = !creditsExhausted();
+      }, 5000);
+    }, 700);
+  });
+
+  window.addEventListener("storage", function (e) {
+    if (e.key === CREDITS_STORE) renderCredits();
+  });
 
   // ── the upgrade buttons ────────────────────────────────────────────────────
   // They refuse. There is no checkout, no form, and nothing that could be

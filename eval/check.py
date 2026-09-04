@@ -82,7 +82,7 @@ VERDICT = re.compile(
     r"|^\s*(?:an?\s+|about\s+)?(?:hours?|days?|weeks?|months?|minutes?|afternoon|"
     r"morning|evening|weekend)\b"
     r"|\bthe\s+(?:bug|issue|problem|error|fault|answer)\s+is\s+(?:in|on|at|with|the)\b"
-    # TENTH ENTRY FOR THE LIST IN CLAUDE.md. Every branch above requires the
+    # TENTH ENTRY FOR THE LIST IN AGENTS.md. Every branch above requires the
     # subject to be a PRONOUN — you, it, that, this, your. A verdict about a
     # NAMED thing had no branch at all, so this sailed through as a pass:
     #

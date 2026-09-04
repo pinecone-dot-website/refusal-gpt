@@ -6,7 +6,7 @@
 
 A wrong template looks IDENTICAL to success from the outside: you still get
 fluent text, just from a model that is no longer conditioned the way it was
-trained. Nothing errors. CLAUDE.md's rule is "verify by rendering, not by
+trained. Nothing errors. AGENTS.md's rule is "verify by rendering, not by
 reading" — this renders both and compares bytes.
 
 There are three states this can find, and only one of them is a failure:

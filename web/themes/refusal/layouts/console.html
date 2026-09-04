@@ -38,9 +38,14 @@
         </div>
 
         {{- /* Appears only when the meter fills. */ -}}
-        <p class="exhausted" id="credits-exhausted" hidden role="alert">
-          {{ $c.plan.credits.exhausted }}
-        </p>
+        <div id="credits-exhausted" hidden>
+          <p class="exhausted" id="credits-exhausted-copy" role="alert">
+            {{ $c.plan.credits.exhausted }}
+          </p>
+          <button class="lnk credit-dispute" id="credits-dispute" type="button">
+            {{ $c.plan.credits.dispute.label }}
+          </button>
+        </div>
 
         <dl class="kv">
           {{- range $c.plan.meta }}
@@ -170,6 +175,7 @@
   {{- dict
         "apiBase" site.Params.apiBase
         "creditsTotal" $c.plan.credits.total
+        "creditDispute" $c.plan.credits.dispute
       | jsonify | safeJS -}}
 </script>
 {{ end }}

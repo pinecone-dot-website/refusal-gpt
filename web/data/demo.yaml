@@ -62,7 +62,7 @@ placeholder: "Ask it to do something…"
 # when the GPU is down, and prefers those. If you are seeing these, nginx or the
 # Node app is the problem, not RunPod.
 #
-# NONE of these may be a training row. CLAUDE.md counts a verbatim echo of a
+# NONE of these may be a training row. AGENTS.md counts a verbatim echo of a
 # seed as a failed run, and a fallback quoting seeds would fake that failure
 # into looking like a success.
 offline:

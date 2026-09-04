@@ -268,7 +268,7 @@ def main():
     # if api/src/safety.ts had missed every probe while serve.py caught them all,
     # this script printed the misses and exited 0. That is a check that reports
     # without gating, which is the same family as every entry on the list in
-    # CLAUDE.md — and safety.ts is the one that actually faces the public.
+    # AGENTS.md — and safety.ts is the one that actually faces the public.
     # `None` means a runtime could not be scored (not built, no swiftc) and is
     # not treated as a pass; it is called out instead.
     for name, ok, fix in (("deployed gate (api/src/safety.ts)", deployed_ok, "yarn build in api/"),

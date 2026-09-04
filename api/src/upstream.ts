@@ -80,7 +80,7 @@ export type ChatOptions = {
   timeoutMs?: number;
   /**
    * Ollama honours this; it is what stops a half-trained model looping.
-   * CLAUDE.md calls for 1.1 when evaluating mid-training checkpoints, and the
+   * AGENTS.md calls for 1.1 when evaluating mid-training checkpoints, and the
    * cost of leaving it on in production is nil.
    */
   repeatPenalty?: number;

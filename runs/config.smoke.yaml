@@ -14,7 +14,7 @@
 #
 # Base is the 4-bit MLX build because it was already on disk. The real run uses
 # fp16 (runs/config.yaml) — MLX->GGUF from a quantized base drops the fine-tune,
-# see CLAUDE.md. Do not ship anything trained from this config.
+# see AGENTS.md. Do not ship anything trained from this config.
 
 model: "mlx-community/Qwen2.5-7B-Instruct-4bit"
 train: true

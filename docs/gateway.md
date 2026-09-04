@@ -1,5 +1,5 @@
-> Split out of `CLAUDE.md` on 2026-08-13 so it stops loading on every startup.
-> The binding rules stay in `CLAUDE.md`; this is the measurement record behind them.
+> Split out of `AGENTS.md` on 2026-08-13 so it stops loading on every startup.
+> The binding rules stay in `AGENTS.md`; this is the measurement record behind them.
 
 # The gateway
 

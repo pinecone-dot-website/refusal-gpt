@@ -50,15 +50,16 @@ joke into a general-purpose assistant with no system prompt.
 ## Layout
 
 ```
-data/       seeds.py is the voice — hand-authored. Everything else amplifies it.
-            gen_samples.py -> validated train set; split.py -> MLX train/valid
-scripts/    amplify.py (seeds -> more rows), check-template.py
-runs/       training configs, adapters, and a written record per run
-eval/       eval rows carry NO assistant turn; check.py scores behaviour
 api/        TypeScript inference gateway (Fastify) — proxies to RunPod.
             safety.ts is the distress gate; keyformat.ts verifies self-serve keys
-web/        the site (Hugo): landing page, /docs, /console. Copy lives in data/*.yaml
+data/       seeds.py is the voice — hand-authored. Everything else amplifies it.
+            gen_samples.py -> validated train set; split.py -> MLX train/valid
 deploy/     Ollama Modelfile, nginx vhost, server install script
+eval/       eval rows carry NO assistant turn; check.py scores behaviour
+ios/
+runs/       training configs, adapters, and a written record per run
+scripts/    amplify.py (seeds -> more rows), check-template.py
+web/        the site (Hugo): landing page, /docs, /console. Copy lives in data/*.yaml
 ```
 
 Generators own the data. Edit `seeds.py` and regenerate — never hand-edit a
@@ -100,6 +101,11 @@ cd api && yarn install && yarn dev   # :3007
 With no `INFERENCE_URL` set, the gateway serves canned lines and `/v1` returns a
 clean 503 — which is the state the site has to survive anyway, so it is the
 default. Point it at a local Ollama to exercise the real path.
+
+The RunPod worker can load the published Q8 GGUF through RunPod's host-local
+Hugging Face model cache instead of carrying 8 GB of weights in every Docker
+image. See [`deploy/CACHED_MODEL.md`](deploy/CACHED_MODEL.md) for the pinned,
+fail-closed deployment path.
 
 **The API**
 

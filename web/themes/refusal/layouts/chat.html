@@ -77,9 +77,14 @@
     <div class="cx-foot">
       {{- /* Appears when the meter fills. Same sentence as the console's plan
              panel, from the same data. */ -}}
-      <p class="exhausted" id="cx-exhausted" hidden role="alert">
-        {{ $credits.exhausted }}
-      </p>
+      <div class="cx-exhausted" id="cx-exhausted" hidden>
+        <p class="exhausted" id="cx-exhausted-copy" role="alert">
+          {{ $credits.exhausted }}
+        </p>
+        <button class="lnk credit-dispute" id="cx-dispute" type="button">
+          {{ $credits.dispute.label }}
+        </button>
+      </div>
 
       <form class="cx-composer" id="cx-composer">
         <label class="sr-only" for="cx-msg">{{ $x.composer.placeholder }}</label>
@@ -145,6 +150,7 @@
   {{- dict
         "apiBase"      site.Params.apiBase
         "creditsTotal" $credits.total
+        "creditDispute" $credits.dispute
         "copy"         $x
         "offline"      hugo.Data.demo.offline
       | jsonify | safeJS -}}
