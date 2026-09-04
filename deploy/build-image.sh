@@ -16,6 +16,14 @@ DOCKER_USER="${DOCKER_USER:?set DOCKER_USER}"
 MODEL="${MODEL:-refusal-7b}"
 TAG="${1:-v1}"
 IMAGE="${DOCKER_USER}/refusal-gpt-runpod:${TAG}"
+# PINNED, not `latest`. The shipping v3 image runs Ollama 0.32.6, and this
+# project has measured that the RUNTIME — not the quantization — is what moves
+# behaviour: 38 of 68 answers change between MLX fp16 and GGUF f16 on identical
+# weights (docs/runtime-divergence.md). A build that silently picked up 0.33.3
+# would change the entrypoint and the inference engine in the same step, and
+# any behavioural difference afterwards would be uninterpretable. Bump this
+# deliberately, and re-run the full shipping-artifact eval when you do.
+OLLAMA_IMAGE_TAG="${OLLAMA_IMAGE_TAG:-0.32.6}"
 
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -112,7 +120,7 @@ ENTRY
 
 cat > "$WORK/Dockerfile" <<DOCKERFILE
 # Multi-stage so the raw GGUF isn't carried twice (~8GB saved).
-FROM ollama/ollama:latest AS builder
+FROM ollama/ollama:${OLLAMA_IMAGE_TAG} AS builder
 COPY ${MODEL}.gguf /tmp/
 COPY Modelfile.${MODEL} /tmp/
 RUN /usr/bin/ollama serve & \\
@@ -120,7 +128,7 @@ RUN /usr/bin/ollama serve & \\
     /usr/bin/ollama create ${MODEL} -f /tmp/Modelfile.${MODEL} && \\
     kill \$SP && sleep 2
 
-FROM ollama/ollama:latest
+FROM ollama/ollama:${OLLAMA_IMAGE_TAG}
 COPY --from=builder /root/.ollama/models /root/.ollama/models
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh \\

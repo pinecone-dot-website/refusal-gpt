@@ -11,13 +11,35 @@ postpostmodern/refusal-7b
 
 The entrypoint resolves the Hugging Face snapshot, verifies revision
 `c569aa8cd178bb14ab5b961a1022b3762c752efe`, validates the measured Modelfile
-settings, imports the local GGUF into Ollama, and only then makes `/ping` healthy.
-It never downloads weights from inside a billed worker.
+settings, imports the local GGUF into Ollama, **then serves a real warm-up
+generation**, and only then makes `/ping` healthy. It never downloads weights from
+inside a billed worker.
 
-The image pins `ollama/ollama:0.32.6`, whose base-layer timestamp matches the
-existing evaluated `v2` image. Do not replace it with `latest` without running
-the full shipping-artifact evaluation; changing delivery and runtime together
-would make any behavioral difference uninterpretable.
+The warm-up was added 2026-09-04. `ollama create` followed by `ollama show` proves
+only that the manifest is readable — it never touches the GPU. Measured on a live
+worker: entrypoint ready at +36.6s, model actually resident in VRAM at +66.7s, a
+30-second window in which `/ping` was green and the model was not loaded. RunPod's
+load balancer returns 500 at exactly 30.000s, so that window was a live failure.
+`deploy/test-cached-entrypoint.sh` asserts the ORDERING — its mock fails if the
+warm-up is called after the ready file exists — and asserts that a failed warm-up
+leaves `/ping` red.
+
+The image pins `ollama/ollama:0.32.6`, matching the evaluated shipping runtime. Do
+not replace it with `latest` without running the full shipping-artifact
+evaluation; changing delivery and runtime together would make any behavioral
+difference uninterpretable. This is not hypothetical: on 2026-09-04 a baked-image
+build taken from `latest` silently produced 0.33.3 and had to be discarded and
+rebuilt. `deploy/build-image.sh` now pins the same version through
+`OLLAMA_IMAGE_TAG`.
+
+**Status of the cached-model path as of 2026-09-04: NOT adopted.** Three attempts
+are recorded in `docs/runpod-cached-model-deployment.md`. Population does work when
+the endpoint is pinned to a data center that both supports network volumes and has
+live pool stock (6m33s, versus a >20-minute stall unpinned). But the cached path
+lost to the baked image on the measurement that matters, because Ollama copies the
+8.1 GB GGUF out of the cache mount into its own blob store on every cold start —
+29 seconds, every time. Read that file before spending anything further here. The
+live endpoint runs the baked `v4` image.
 
 RunPod injects the endpoint's **Model** value as `MODEL_NAME`; the entrypoint uses
 that repository identifier to resolve the cache. `OLLAMA_MODEL_NAME` is separate:
@@ -51,23 +73,23 @@ to Ollama's native `/api/chat`, and changing to the queue protocol would change
 both the API integration and the evaluated runtime rather than merely changing
 model storage.
 
-| Setting | Value |
-| --- | --- |
-| Deployment type | Docker |
-| Container image | `eaglstun/refusal-gpt-runpod:v3-cache` |
-| Model | `postpostmodern/refusal-7b` |
-| Endpoint type | Load balancing |
-| GPU pool | 24 GB Ampere |
-| Workers | min 0, max 1 |
-| Idle timeout | 300 seconds |
-| FlashBoot | enabled |
-| Container disk | 25 GB |
-| HTTP port | `11434` |
-| Health port | `8080` (`/ping`) |
-| `OLLAMA_HOST` | `0.0.0.0:11434` |
-| `OLLAMA_KEEP_ALIVE` | `-1` |
-| `PORT` | `11434` |
-| `PORT_HEALTH` | `8080` |
+| Setting             | Value                                  |
+| ------------------- | -------------------------------------- |
+| Deployment type     | Docker                                 |
+| Container image     | `eaglstun/refusal-gpt-runpod:v3-cache` |
+| Model               | `postpostmodern/refusal-7b`            |
+| Endpoint type       | Load balancing                         |
+| GPU pool            | 24 GB Ampere                           |
+| Workers             | min 0, max 1                           |
+| Idle timeout        | 300 seconds                            |
+| FlashBoot           | enabled                                |
+| Container disk      | 25 GB                                  |
+| HTTP port           | `11434`                                |
+| Health port         | `8080` (`/ping`)                       |
+| `OLLAMA_HOST`       | `0.0.0.0:11434`                        |
+| `OLLAMA_KEEP_ALIVE` | `-1`                                   |
+| `PORT`              | `11434`                                |
+| `PORT_HEALTH`       | `8080`                                 |
 
 Write the ledger line before saving a new billable endpoint or applying an edit
 that starts a release. Keep `workersMax` at 1. RunPod has previously retained a

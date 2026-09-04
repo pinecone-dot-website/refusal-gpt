@@ -138,7 +138,10 @@ Full reference: **[refusalgpt.cyou/docs](https://refusalgpt.cyou/docs/)**.
 
 **Live at [refusalgpt.cyou](https://refusalgpt.cyou).** The model is deployed on
 a scale-to-zero GPU worker, the gateway is serving, and the site, docs, and
-console are up. First request after an idle period pays a 1–3 minute cold start.
+console are up. First request after an idle period still waits 1–3 minutes for a
+worker; since `v4` (2026-09-04) that wait ends in a real answer rather than a
+truncated one, because the worker no longer reports itself healthy until the model
+is loaded. The landing page's demo hides the wait behind canned lines.
 
 Working: the data pipeline, the eval harness, the gateway, the distress gate,
 self-serve keys, the site, and the deploy scripts.

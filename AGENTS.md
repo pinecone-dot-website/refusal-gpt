@@ -85,9 +85,27 @@ docs/                THE MEASUREMENT RECORD behind the rules below. Split out of
 `/var/www/refusalgpt.cyou`, gateway at `/home/eric/refusalgpt-api` on
 `127.0.0.1:3007` under PM2, nginx proxying `^~ /api/`, `^~ /v1/`, `= /healthz`.
 Inference is a RunPod serverless endpoint (`t1zqdrkpazsot4`, image
-`eaglstun/refusal-gpt-runpod:v2`, Ollama dialect).
+`eaglstun/refusal-gpt-runpod:v4`, Ollama dialect).
 Two deploys, two failure domains: a broken homepage is rsync, a broken `/api/`
 is PM2. `./deploy.sh` in `api/` and `web/` — neither needs sudo.
+
+**`/ping` must never go green before the model is warm, and there are TWO warm
+layers on purpose.** Shipped 2026-09-04 as `v4`. The worker's entrypoint answers
+`/ping` with 503 until it has completed a real generation, so RunPod cannot route
+into a worker that is still loading; the gateway's `/api/warm` (below) is the
+separate, browser-side layer. The `v3` entrypoint returned 200 to every path
+before `ollama serve` had even started, and **RunPod's load balancer returns 500
+at exactly 30.000s** — measured twice — against a cold llama-server load of ~23s
+and a shipping request measured at 26.8s. Every visitor who woke a cold worker
+was silently getting the canned fallback, because `/api/chat` degrades by design
+and never returns 5xx. Full record: `docs/runpod-cached-model-deployment.md`.
+
+⚠️ **`deploy/build-image.sh` pins `OLLAMA_IMAGE_TAG` (0.32.6). Do not restore
+`latest`.** A build taken from `latest` silently produced Ollama 0.33.3 while the
+shipping image ran 0.32.6, which would have changed the entrypoint and the
+inference runtime in one step — and the runtime is exactly what this project has
+measured as behaviour-moving (`docs/runtime-divergence.md`). Bump it
+deliberately, and re-run the full shipping-artifact eval when you do.
 
 **Published, 2026-08-05.** Both public, both from adapters-15:
 

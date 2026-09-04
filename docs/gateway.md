@@ -36,6 +36,18 @@ The `/v1` surface is the opposite: real errors, real statuses.
 seeds would disguise the exact failure this repo counts as fatal — see "any
 verbatim echo of a training row is a failed run."
 
+**There are TWO warm layers now, and they solve different problems.** The
+worker's entrypoint holds `/ping` at 503 until it has served a real generation, so
+RunPod cannot route into a worker whose model is not in VRAM (shipped as `v4`,
+2026-09-04 — see `docs/runpod-cached-model-deployment.md`). That is a
+platform-routing fix and it is invisible to the browser. `/api/warm` below is the
+browser-side layer: it decides WHEN the boot starts. Neither replaces the other,
+and removing either brings back a different failure. Note that the gateway's warm
+tracker will mask the entrypoint fix during verification — after a release it
+serves `source: "fallback"` with `detail: "worker cold, warming"` for minutes
+before flipping to `source: "model"`, which is correct behaviour and not evidence
+that the worker is broken.
+
 **`/api/warm` spends money on page load, on purpose, and its guards ARE the
 feature.** Added 2026-08-08. `app.js` pings it on load so the cold start burns
 while a visitor reads the headline instead of after they type. Three guards

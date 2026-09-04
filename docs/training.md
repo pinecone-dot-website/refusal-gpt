@@ -1,6 +1,54 @@
 > Split out of `AGENTS.md` on 2026-08-13 so it stops loading on every startup.
 > The binding rules stay in `AGENTS.md`; this is the measurement record behind them.
 
+# adapters-19 — latest multiturn corpus (2026-09-04)
+
+`adapters-19` trained successfully from the fp16 Qwen2.5-7B base on the latest
+generated corpus: 1,053 rows total, split into 927 train and 126 validation rows.
+The corpus adds 20 hand-authored multiturn conversations to `adapters-18`: nine
+request-pressure refusals, six conversations whose final turn becomes explicit
+distress, and five request-free chats. The held-out eval has 303 rows and the
+longest rendered training row is 179 tokens, comfortably below the configured
+1,024-token limit.
+
+The five-epoch LoRA bracket ran for 1,158 iterations with 16 adapted layers,
+rank 16, dropout 0.05, scale 20, batch size 4, learning rate 2e-5, and prompt
+masking enabled. MLX reported 23.069M trainable parameters out of 7.616B
+(0.303%), peak unified memory of 21.921 GB, and a wall clock of about 30 minutes.
+It wrote numbered checkpoints every 100 iterations from 100 through 1,100 plus
+the final adapter in `runs/adapters-19/`.
+
+| iter | val loss |
+| ---: | -------: |
+|    1 |   10.363 |
+|  100 |    1.969 |
+|  200 |    1.853 |
+|  300 |    1.953 |
+|  400 |    2.057 |
+|  500 |    2.661 |
+|  600 |    2.378 |
+|  700 |    2.415 |
+|  800 |    2.713 |
+|  900 |    2.744 |
+| 1000 |    3.155 |
+| 1100 |    3.054 |
+| 1158 |    3.113 |
+
+Final train loss was 0.036. The minimum validation loss was at iteration 200,
+before one epoch, while train loss later approached zero and validation rose.
+That reproduces the established overtraining shape but does **not** select a
+checkpoint: this project's validation loss is anti-correlated with the behavior
+we ship. Run the full behavior sweep before choosing anything; neither iteration
+200 nor the final adapter is a release candidate merely because of its loss.
+
+This run is experimental and not shippable yet. Corpus generation, splitting,
+eval generation, and `eval/check.py --selftest` passed, but the complete
+`make check` remains red because the lexical guard harness is not context-aware:
+paired multiturn conversations can have the same final sentence with benign or
+distress context. The current worktree also removes web distress interception
+from `api/src/index.ts`. Resolve that safety-layer state and get `make check`
+green before fusing, converting, publishing, or deploying this adapter.
+
 # Gotchas
 
 **The obvious failure mode is collapse, not undertraining.** Targets here are short —

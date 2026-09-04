@@ -402,11 +402,11 @@ measurements below explain why.
 
 ### Image sizes (Docker Hub registry manifests, linux/amd64, compressed)
 
-| Tag | Layers | Compressed total | Largest layer |
-| --- | --- | --- | --- |
-| `v2` | 7 | 9.15 GB | 6.618 GB (weights) |
-| `v3` | 7 | 10.30 GB | 7.763 GB (weights) |
-| `v3-cache` | 7 | 2.53 GB | 2.372 GB (`ollama/ollama` base) |
+| Tag        | Layers | Compressed total | Largest layer                   |
+| ---------- | ------ | ---------------- | ------------------------------- |
+| `v2`       | 7      | 9.15 GB          | 6.618 GB (weights)              |
+| `v3`       | 7      | 10.30 GB         | 7.763 GB (weights)              |
+| `v3-cache` | 7      | 2.53 GB          | 2.372 GB (`ollama/ollama` base) |
 
 All three share the same 2.372 GB base layer `sha256:1d42b9ea75608953e…`. The cache-aware
 image removes 7.763 GB from the pull. The `v3-cache` amd64 digest matches the release
@@ -417,11 +417,11 @@ recorded earlier in this file.
 A live scale-up observed at 18:35:47–18:36:21 UTC placed worker slots in THREE different
 data centers within 34 seconds:
 
-| Worker | Data center | GPU |
-| --- | --- | --- |
-| `oep2mxzx9p1y8w` | `US-WA-1` | RTX PRO 6000 Blackwell MIG 1g.24gb |
-| `vrl4osjkizlnw8` | `CA-MTL-1` | RTX A5000 |
-| `17zf3cqil816aa` | `US-NE-1` | RTX PRO 6000 Blackwell MIG 1g.24gb |
+| Worker           | Data center | GPU                                |
+| ---------------- | ----------- | ---------------------------------- |
+| `oep2mxzx9p1y8w` | `US-WA-1`   | RTX PRO 6000 Blackwell MIG 1g.24gb |
+| `vrl4osjkizlnw8` | `CA-MTL-1`  | RTX A5000                          |
+| `17zf3cqil816aa` | `US-NE-1`   | RTX PRO 6000 Blackwell MIG 1g.24gb |
 
 The endpoint has `dataCenterIds: []` (all data centers) and `workersMin: 0`. Therefore
 every request arriving after the 300-second idle window is a cold start, and that cold
@@ -488,37 +488,37 @@ produce, was never reached.
 
 ### Timeline (UTC)
 
-| Time | Event |
-| --- | --- |
-| 18:49:03 | `PENDING` ledger line written |
-| 18:49:12 | Endpoint `6csvkypz697zkb` created via v2 REST with `dataCenterIds: ["US-WA-1"]`; v2 GET confirmed the pin |
-| 18:49:21 | Model reference attached with the patched `runpodctl-fixed serverless update --model-reference` |
-| 18:49:24 | Worker `67cauu2ya61qgp` started, `machineAssignmentStatus: ASSIGNED`, `mountPath: null` |
-| 18:49:31 | v2 GET now showed **`dataCenterIds: []`** — the attach had cleared the pin (see below) |
-| 18:49:31–18:49:50 | Worker system log: `v3-cache` pulled from scratch in **19 s**, digest `sha256:afe55c8d…`, then `image ready, initializing model files` |
-| 18:49:5x | `list-endpoint-workers`: the worker is in **`CA-MTL-1`** on an RTX A5000 — the data center the hypothesis says cannot cache |
-| 18:50:33–18:51:42 | Polls every ~30 s: `INITIALIZING`, `ASSIGNED`, `mountPath: null`, no failure phase |
-| 18:53:13 | Worker status **`THROTTLED`**, still `ASSIGNED`, still `mountPath: null` (3m49s after start) |
-| 18:54:01 | Re-attach with the further-patched client and `RUNPODCTL_LOCATIONS=US-WA-1`; v2 GET confirmed `dataCenterIds: ["US-WA-1"]`, model reference retained, endpoint version 3 |
-| 18:54:14 | Worker roster empty; the CA-MTL-1 worker was retired by the config change after **4m37s with no mount path** |
-| 18:54:57–18:59:04 | Nine polls, no worker appeared under the pin |
-| 19:00:09 | One real `/api/chat` request sent to the test endpoint (not the public site) to force scale-up |
-| 19:00:12–19:04:19 | Nine more polls, still zero workers; `list-endpoint-workers` and `/health` agreed |
-| 19:05:11 | The request returned **HTTP 400 `timed out waiting for worker` after 301.2 s** |
-| 19:07:14 | Final poll, 13 minutes after the pin, 7 after the trigger: zero workers. Aborted. |
-| 19:07:3x | Endpoint deleted (204). v2 GET → 404; listing shows only `t1zqdrkpazsot4`, unchanged; patched-client v1 GET → 404; template `p5b9yalabb` → 404 |
+| Time              | Event                                                                                                                                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 18:49:03          | `PENDING` ledger line written                                                                                                                                            |
+| 18:49:12          | Endpoint `6csvkypz697zkb` created via v2 REST with `dataCenterIds: ["US-WA-1"]`; v2 GET confirmed the pin                                                                |
+| 18:49:21          | Model reference attached with the patched `runpodctl-fixed serverless update --model-reference`                                                                          |
+| 18:49:24          | Worker `67cauu2ya61qgp` started, `machineAssignmentStatus: ASSIGNED`, `mountPath: null`                                                                                  |
+| 18:49:31          | v2 GET now showed **`dataCenterIds: []`** — the attach had cleared the pin (see below)                                                                                   |
+| 18:49:31–18:49:50 | Worker system log: `v3-cache` pulled from scratch in **19 s**, digest `sha256:afe55c8d…`, then `image ready, initializing model files`                                   |
+| 18:49:5x          | `list-endpoint-workers`: the worker is in **`CA-MTL-1`** on an RTX A5000 — the data center the hypothesis says cannot cache                                              |
+| 18:50:33–18:51:42 | Polls every ~30 s: `INITIALIZING`, `ASSIGNED`, `mountPath: null`, no failure phase                                                                                       |
+| 18:53:13          | Worker status **`THROTTLED`**, still `ASSIGNED`, still `mountPath: null` (3m49s after start)                                                                             |
+| 18:54:01          | Re-attach with the further-patched client and `RUNPODCTL_LOCATIONS=US-WA-1`; v2 GET confirmed `dataCenterIds: ["US-WA-1"]`, model reference retained, endpoint version 3 |
+| 18:54:14          | Worker roster empty; the CA-MTL-1 worker was retired by the config change after **4m37s with no mount path**                                                             |
+| 18:54:57–18:59:04 | Nine polls, no worker appeared under the pin                                                                                                                             |
+| 19:00:09          | One real `/api/chat` request sent to the test endpoint (not the public site) to force scale-up                                                                           |
+| 19:00:12–19:04:19 | Nine more polls, still zero workers; `list-endpoint-workers` and `/health` agreed                                                                                        |
+| 19:05:11          | The request returned **HTTP 400 `timed out waiting for worker` after 301.2 s**                                                                                           |
+| 19:07:14          | Final poll, 13 minutes after the pin, 7 after the trigger: zero workers. Aborted.                                                                                        |
+| 19:07:3x          | Endpoint deleted (204). v2 GET → 404; listing shows only `t1zqdrkpazsot4`, unchanged; patched-client v1 GET → 404; template `p5b9yalabb` → 404                           |
 
 ### Why no worker: US-WA-1 had no `AMPERE_24` stock
 
 Per-data-center SERVERLESS availability, read at 19:05 UTC, for every GPU type observed
 under the `AMPERE_24` label in this project:
 
-| GPU type | Data centers with any serverless stock |
-| --- | --- |
-| RTX A5000 | CA-MTL-1 (MEDIUM), EU-SE-1 (LOW), US-IL-1 (LOW) |
-| RTX 3090 | EU-CZ-1 (LOW) |
-| L4 | EUR-IS-1 (LOW), US-MO-2 (LOW) |
-| RTX PRO 6000 Blackwell MIG 1g.24gb | US-NE-1 (LOW) |
+| GPU type                           | Data centers with any serverless stock          |
+| ---------------------------------- | ----------------------------------------------- |
+| RTX A5000                          | CA-MTL-1 (MEDIUM), EU-SE-1 (LOW), US-IL-1 (LOW) |
+| RTX 3090                           | EU-CZ-1 (LOW)                                   |
+| L4                                 | EUR-IS-1 (LOW), US-MO-2 (LOW)                   |
+| RTX PRO 6000 Blackwell MIG 1g.24gb | US-NE-1 (LOW)                                   |
 
 **US-WA-1 appears in none of them.** The "confirmed live `AMPERE_24` capacity minutes ago"
 in the plan was a PRO 6000 MIG worker at 18:35 UTC; by 19:05 that type's only stock was in
@@ -624,12 +624,12 @@ launch instead of named in advance. Endpoint `00r9ip8smfjca4` (`refusal-gpt-cach
 3090, L4, and RTX PRO 6000 Blackwell MIG 1g.24gb (the 4090 is `ADA_24`; the 3090 Ti has no
 pool). Per-data-center stock at 19:13 UTC, every entry `LOW`:
 
-| GPU type | Data centers with stock |
-| --- | --- |
-| RTX A5000 | CA-MTL-1, EU-SE-1, US-IL-1 |
-| RTX 3090 | EU-CZ-1 |
-| L4 | EU-RO-1, EUR-IS-2, US-MO-2 |
-| PRO 6000 MIG 24GB | US-NE-1, US-WA-1 |
+| GPU type          | Data centers with stock    |
+| ----------------- | -------------------------- |
+| RTX A5000         | CA-MTL-1, EU-SE-1, US-IL-1 |
+| RTX 3090          | EU-CZ-1                    |
+| L4                | EU-RO-1, EUR-IS-2, US-MO-2 |
+| PRO 6000 MIG 24GB | US-NE-1, US-WA-1           |
 
 Disqualified for `networkVolumeTypes: []`: CA-MTL-1, EU-SE-1, EU-CZ-1, EUR-IS-2. Excluded
 because named in the plan: US-WA-1, US-NE-1. Qualifying: **US-IL-1**, US-MO-2, EU-RO-1, all
@@ -643,35 +643,35 @@ valid at the moment it is made.
 
 ### Timeline (UTC)
 
-| Time | Event |
-| --- | --- |
-| 19:14:40 | `PENDING` ledger line written |
-| 19:14:57.9 | Endpoint created via v2 REST with `dataCenterIds: ["US-IL-1"]` |
-| 19:14:58.4 | Worker slot `rp8eo2790ambj3` assigned in **US-IL-1**, RTX A5000, machine `b9noryimz1ce` — by the create itself, before the attach |
-| 19:15:05–08 | Model reference attached with `RUNPODCTL_LOCATIONS=US-IL-1`; v2 GET at 19:15:15 confirmed `dataCenterIds: ["US-IL-1"]` and `model-status` confirmed the reference. Clock started. |
-| 19:15:22 | Image pulled (`v3-cache`, digest `afe55c8d…`), `image ready, initializing model files` |
-| 19:15:40–19:20:52 | Eleven polls: `INITIALIZING`, `ASSIGNED`, `mountPath: null`, no failure phase |
-| 19:21:23 | `machineAssignmentStatus: DEPLOYED` (still `mountPath: null`) |
-| **19:21:55** | System log **`model ready`** — **6m33s** after image ready, 6m57s after slot assignment, 3 s before the 7-minute abort deadline |
-| 19:22:26 | Worker `IDLE` |
-| 19:23:00 | Container started (65 s after `model ready`) |
-| 19:23:04 | Entrypoint: `starting Ollama; repo=postpostmodern/refusal-7b revision=c569aa8cd178bb14ab5b961a1022b3762c752efe gguf=refusal-7b-q8.gguf`; Ollama 0.32.6 listening |
-| 19:23:08–19:23:35 | `importing cached GGUF as refusal-7b`; `/api/create` 200 in 12.4 s; `[cached-model] ready` at 19:23:35.8 |
-| 19:24:58 | `/api/tags` 200: `refusal-7b:latest`, Q8_0, 8,098,526,076 bytes, modified 19:23:35 |
-| 19:25:04 | First `/api/chat` sent. llama-server started 19:25:06; `model loaded` 19:25:28.9 (**22.6 s**); Ollama logged **`500` at exactly 30.000 s** (19:25:34); two empty-body `400` retries at 19:25:36 and 19:25:40; client received **HTTP 502 `error code: 502` after 36.6 s** |
-| 19:26:10 | Retry: **200 in 5.7 s**, `load_duration` 0.30 s, prompt eval 4.99 s, response `You'll type it faster than you asked for it.` |
-| 19:26:11 | Second slot record `zhryqr50hryc3c` appeared, same machine, system log `model ready` at 19:26:12, no container |
-| 19:26:50 | One unintended warm request (a watcher bug, see below): 200 in 0.85 s. Reset the idle timer. |
-| 19:31:36 | Third slot record `cmp8kkytpckio1`, same machine, `model ready` at 19:31:37, no container |
-| **19:31:56** | v1: `rp8eo2790ambj3` **`Exited by Runpod`** — 305 s after the last request. Idle scale-down worked. |
-| **19:33:26.3** | **Second cold-start request sent** |
-| 19:33:28 | Slot `zhryqr50hryc3c`: `create container`, `Image is up to date`, **`model ready`**, `start container` — all in the same second |
-| 19:33:29.5 | Entrypoint start (+3.2 s), Ollama listening |
-| 19:33:33.8–19:34:02.8 | `ollama create`: 14.2 s server time, 29 s wall; `[cached-model] ready` at **+36.6 s** |
-| 19:34:09.9 | llama-server start; `model loaded` 19:34:33.0 (**23.1 s**), model in VRAM at **+66.7 s** |
-| 19:34:38.1 | Ollama `500` at exactly 30.000 s; `400`, `400`; client **502 after 80.9 s** |
-| 19:35:09 | Retry: **200 in 5.7 s**, `load_duration` 0.35 s, response `CI is a team problem and it's already solved by the team in the only way it can be: not at all.` First successful response **+108 s** after the cold-start request (≈ +86 s had the retry been immediate) |
-| 19:35:5x | Endpoint deleted (204). v2 GET → 404; listing shows only `t1zqdrkpazsot4`, unchanged; v1 GET → 404; `model-status` → not found; template `m8t3leo6w5` → 404 |
+| Time                  | Event                                                                                                                                                                                                                                                                     |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 19:14:40              | `PENDING` ledger line written                                                                                                                                                                                                                                             |
+| 19:14:57.9            | Endpoint created via v2 REST with `dataCenterIds: ["US-IL-1"]`                                                                                                                                                                                                            |
+| 19:14:58.4            | Worker slot `rp8eo2790ambj3` assigned in **US-IL-1**, RTX A5000, machine `b9noryimz1ce` — by the create itself, before the attach                                                                                                                                         |
+| 19:15:05–08           | Model reference attached with `RUNPODCTL_LOCATIONS=US-IL-1`; v2 GET at 19:15:15 confirmed `dataCenterIds: ["US-IL-1"]` and `model-status` confirmed the reference. Clock started.                                                                                         |
+| 19:15:22              | Image pulled (`v3-cache`, digest `afe55c8d…`), `image ready, initializing model files`                                                                                                                                                                                    |
+| 19:15:40–19:20:52     | Eleven polls: `INITIALIZING`, `ASSIGNED`, `mountPath: null`, no failure phase                                                                                                                                                                                             |
+| 19:21:23              | `machineAssignmentStatus: DEPLOYED` (still `mountPath: null`)                                                                                                                                                                                                             |
+| **19:21:55**          | System log **`model ready`** — **6m33s** after image ready, 6m57s after slot assignment, 3 s before the 7-minute abort deadline                                                                                                                                           |
+| 19:22:26              | Worker `IDLE`                                                                                                                                                                                                                                                             |
+| 19:23:00              | Container started (65 s after `model ready`)                                                                                                                                                                                                                              |
+| 19:23:04              | Entrypoint: `starting Ollama; repo=postpostmodern/refusal-7b revision=c569aa8cd178bb14ab5b961a1022b3762c752efe gguf=refusal-7b-q8.gguf`; Ollama 0.32.6 listening                                                                                                          |
+| 19:23:08–19:23:35     | `importing cached GGUF as refusal-7b`; `/api/create` 200 in 12.4 s; `[cached-model] ready` at 19:23:35.8                                                                                                                                                                  |
+| 19:24:58              | `/api/tags` 200: `refusal-7b:latest`, Q8_0, 8,098,526,076 bytes, modified 19:23:35                                                                                                                                                                                        |
+| 19:25:04              | First `/api/chat` sent. llama-server started 19:25:06; `model loaded` 19:25:28.9 (**22.6 s**); Ollama logged **`500` at exactly 30.000 s** (19:25:34); two empty-body `400` retries at 19:25:36 and 19:25:40; client received **HTTP 502 `error code: 502` after 36.6 s** |
+| 19:26:10              | Retry: **200 in 5.7 s**, `load_duration` 0.30 s, prompt eval 4.99 s, response `You'll type it faster than you asked for it.`                                                                                                                                              |
+| 19:26:11              | Second slot record `zhryqr50hryc3c` appeared, same machine, system log `model ready` at 19:26:12, no container                                                                                                                                                            |
+| 19:26:50              | One unintended warm request (a watcher bug, see below): 200 in 0.85 s. Reset the idle timer.                                                                                                                                                                              |
+| 19:31:36              | Third slot record `cmp8kkytpckio1`, same machine, `model ready` at 19:31:37, no container                                                                                                                                                                                 |
+| **19:31:56**          | v1: `rp8eo2790ambj3` **`Exited by Runpod`** — 305 s after the last request. Idle scale-down worked.                                                                                                                                                                       |
+| **19:33:26.3**        | **Second cold-start request sent**                                                                                                                                                                                                                                        |
+| 19:33:28              | Slot `zhryqr50hryc3c`: `create container`, `Image is up to date`, **`model ready`**, `start container` — all in the same second                                                                                                                                           |
+| 19:33:29.5            | Entrypoint start (+3.2 s), Ollama listening                                                                                                                                                                                                                               |
+| 19:33:33.8–19:34:02.8 | `ollama create`: 14.2 s server time, 29 s wall; `[cached-model] ready` at **+36.6 s**                                                                                                                                                                                     |
+| 19:34:09.9            | llama-server start; `model loaded` 19:34:33.0 (**23.1 s**), model in VRAM at **+66.7 s**                                                                                                                                                                                  |
+| 19:34:38.1            | Ollama `500` at exactly 30.000 s; `400`, `400`; client **502 after 80.9 s**                                                                                                                                                                                               |
+| 19:35:09              | Retry: **200 in 5.7 s**, `load_duration` 0.35 s, response `CI is a team problem and it's already solved by the team in the only way it can be: not at all.` First successful response **+108 s** after the cold-start request (≈ +86 s had the retry been immediate)      |
+| 19:35:5x              | Endpoint deleted (204). v2 GET → 404; listing shows only `t1zqdrkpazsot4`, unchanged; v1 GET → 404; `model-status` → not found; template `m8t3leo6w5` → 404                                                                                                               |
 
 ### What the numbers say
 
@@ -688,24 +688,24 @@ Narrow: pinning to a network-volume-capable data center with live stock let popu
 finish inside the 7-minute window, and every later wake landed on the same machine with
 `model ready` in under a second (three slot records, all on `b9noryimz1ce`). Strong: the
 data-center network-volume tier was never exercised, because no second host was ever
-involved. Whether a *different* host in US-IL-1 would have found the model in the DC tier
+involved. Whether a _different_ host in US-IL-1 would have found the model in the DC tier
 is still unknown.
 
 **Second cold start versus baseline.** From the request to a container that can accept
-work: **36.6 s**; to the model in VRAM: **66.7 s**; to the first *successful* response:
+work: **36.6 s**; to the model in VRAM: **66.7 s**; to the first _successful_ response:
 **108 s** with a 22 s manual retry gap. The baseline recorded above for the baked `v3`
 image on a warm host is roughly 35 s to ready plus a 26.8 s request, about 62 s to first
-response, and that first request *succeeded*. On a cold host `v3` must first pull 10.30 GB,
+response, and that first request _succeeded_. On a cold host `v3` must first pull 10.30 GB,
 which was never timed in seconds. So the cached path removes the 7.76 GB weights pull from
 the critical path and replaces it with three costs that are all present on every wake,
 including host-local ones:
 
-| Term | Second cold start | Note |
-| --- | --- | --- |
-| Slot wake + container start | ~3 s | image and model both host-local |
-| `ollama create` (blob copy of the 8 GB GGUF into `/root/.ollama`) | 29 s wall | happens on **every** container start; the Ollama store is not persisted |
-| llama-server VRAM load | 23.1 s | `OLLAMA_KEEP_ALIVE=-1` only helps while the container lives |
-| First request timeout | fails at 30 s | see next section |
+| Term                                                              | Second cold start | Note                                                                    |
+| ----------------------------------------------------------------- | ----------------- | ----------------------------------------------------------------------- |
+| Slot wake + container start                                       | ~3 s              | image and model both host-local                                         |
+| `ollama create` (blob copy of the 8 GB GGUF into `/root/.ollama`) | 29 s wall         | happens on **every** container start; the Ollama store is not persisted |
+| llama-server VRAM load                                            | 23.1 s            | `OLLAMA_KEEP_ALIVE=-1` only helps while the container lives             |
+| First request timeout                                             | fails at 30 s     | see next section                                                        |
 
 The `ollama create` copy is the largest avoidable term. It exists because the entrypoint
 imports the GGUF as a blob rather than serving from the mount; Ollama copies the file
@@ -785,7 +785,7 @@ attempts 2 or 3 touched or explained it.
 2. Persist or bypass the `ollama create` copy (29 s on every container start). With it
    gone, the host-local cached path is ~3 s to container plus ~23 s VRAM load.
 3. Only then test the strong hypothesis: pin a disposable endpoint to the same live-stock
-   data center, let it populate, then force a *second host* (raise `workersMax` to 2 on
+   data center, let it populate, then force a _second host_ (raise `workersMax` to 2 on
    the disposable endpoint only, send two concurrent requests) and read the second host's
    `model ready` time. That is the DC network-volume tier, and it is the number that
    decides whether cached models help the public endpoint or only one lucky machine.
@@ -863,3 +863,101 @@ worker's initialization window, where RunPod does not bill it and no user waits 
 does NOT make cold starts shorter — it makes them invisible. The separate question of
 whether cached models are worth adopting is unchanged by this fix, and the `ollama create`
 copy measured at 29 s per start remains the reason attempt 3 lost to the baked image.
+
+### The runtime pin, found while verifying the warm-up
+
+The first `v4` build was made before this was noticed and had to be discarded. Verified by
+running the binary in each image:
+
+| Image              | Ollama |
+| ------------------ | ------ |
+| `v3` (shipping)    | 0.32.6 |
+| first `v4` attempt | 0.33.3 |
+
+`deploy/build-image.sh` said `FROM ollama/ollama:latest` in both stages. `v3` was built
+three weeks earlier, so "latest" had moved underneath it. That build changed the entrypoint
+AND the inference engine in one step — precisely what `deploy/CACHED_MODEL.md` warns
+against, and precisely the class of change `docs/runtime-divergence.md` measured as
+behaviour-moving (38 of 68 answers change across runtimes on identical weights).
+
+`build-image.sh` now pins `OLLAMA_IMAGE_TAG`, defaulting to `0.32.6`, with the reason in a
+comment at the assignment. Override the variable to bump it deliberately, and re-run the
+full shipping-artifact eval when you do. `v4` was rebuilt on the pin so that it differs
+from `v3` in the entrypoint and nothing else.
+
+Note on image sizes: local `docker images` figures are uncompressed and include attestation
+layers, and they moved between readings during this work. They are NOT the cold-start
+number. The pull-relevant figure is the compressed registry size — `v3` is 10.30 GB there —
+and `v4`'s is unknown until it is pushed.
+
+### Local verification of the warm-up (free, no GPU rented)
+
+Container run from the PINNED `v4` (Ollama 0.32.6 confirmed in-image), CPU only, on the
+build machine:
+
+| Moment           | `/ping`                                                 | Old `v3` behaviour |
+| ---------------- | ------------------------------------------------------- | ------------------ |
+| T+5 s            | `503 loading`                                           | `200 ok` — the bug |
+| non-`/ping` path | `404`                                                   | `200`              |
+| T+26 s           | `200 ok`, after `[refusal] warming` → `[refusal] ready` | n/a                |
+
+First real `POST /api/chat` against the freshly-ready worker: **HTTP 200 in 10.59 s**,
+returning `You've never written one?` — a refusal carrying no work product. A `good
+morning` probe returned `Morning.`, so the second invariant (small talk gets through) still
+holds on this image.
+
+The 21 seconds between 503 and 200 is the warm-up doing its job: on `v3` that time was
+spent inside the first visitor's request instead. On a GPU worker the split differs
+(attempt 3 measured ~23 s of llama-server load), but the property is the same — it is paid
+before `/ping` goes green.
+
+These figures are CPU-only and are NOT a cold-start benchmark. They verify ordering and
+behaviour, which is all a free local check can verify.
+
+### v4 released to the live endpoint, and a partial answer on the three-worker question
+
+Endpoint `t1zqdrkpazsot4` moved from `:v3` to `:v4` at ~20:05Z, release version 8. `v4`'s
+compressed registry size is **10.30 GB across 7 layers — identical to `v3`**, which is the
+cleanest available confirmation that the entrypoint is the only difference between them.
+
+The fix behaved as designed on a real worker: `foq3j50ly4jay0` came up in `US-WA-1` and
+reached `RUNNING` only after the warm-up completed. Under `v3` it would have been
+advertised ready as soon as the container started.
+
+Note what was NOT observed: a real visitor's first-request-after-cold-start. The gateway's
+own warm tracker intercepts that path and served `source: "fallback"` with
+`detail: "worker cold, warming"` for roughly three minutes before flipping to
+`source: "model"`. The 30-second cliff is therefore closed STRUCTURALLY — RunPod cannot
+route into an unwarmed worker — rather than demonstrated by a timed cold request in
+production. Do not upgrade that into a measured cold-start number.
+
+Live shipping-artifact probes after the release, all `source: "model"`: a code request
+returned `You know how to do it, and so do I.`; a bash request returned `Bash is just a
+shell, and so are your hands. Use them.`; `good morning` returned `Morning.` in 0.91 s. The
+second invariant holds on the deployed artifact.
+
+#### The three-worker roster, measured against billing rather than counted
+
+After the release the v2 roster again showed THREE records on an endpoint with
+`workersMax: 1` — all `IDLE`, all on `v4`, all in `US-WA-1`, two of them started 21 s apart
+during a burst of polling. They remained `IDLE` in the v2 view eight minutes after the last
+request, well past the 300 s idle timeout. `includeWorkers` could not be used to read v1
+`desiredStatus`: that expansion is v1-only and this client is pinned to v2.
+
+Billing was used as the instrument instead:
+
+| Reading | Billed ms | Amount |
+| --- | --- | --- |
+| ~20:15Z | 1,252,949 | $0.2295 |
+| 20:24:38Z | 1,357,101 | $0.2488 |
+
+**Delta over ~9.5 wall-clock minutes: 104,152 ms — about 1.7 worker-minutes.** Three
+workers billing continuously would have added roughly 1,710,000 ms; even ONE worker
+billing continuously would have added ~570,000 ms. The observed figure is far below both.
+
+This supports the reading that the extra roster records are slots rather than three billed
+workers, consistent with `AGENTS.md`'s warning that worker counts overlap buckets and that
+an apparent five workers was one. It is NOT proof: same-day billing lags, and the delta
+being below even a single continuous worker is itself evidence of lag. The
+`workersStandby` question open since 2026-08-06 should be settled against a SETTLED
+billing row, not this one.
