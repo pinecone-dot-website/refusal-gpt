@@ -52,15 +52,25 @@ case "${1:-}" in
     [[ "$2" == "refusal-7b" && "$3" == "-f" ]]
     grep -Fqx "FROM $EXPECTED_GGUF" "$4"
     ;;
+  run)
+    # The warm-up. It must run BEFORE /ping is allowed to go green — that
+    # ordering IS the fix, so assert it here rather than trusting the source.
+    [[ "$2" == "refusal-7b" ]]
+    [[ ! -f "$READY_FILE" ]] || { echo "warm-up ran after ready" >&2; exit 3; }
+    touch "$WARM_MARKER"
+    [[ -z "${WARMUP_FAILS:-}" ]] || exit 1
+    ;;
   *) exit 2 ;;
 esac
 MOCK
 chmod +x "$MOCK_OLLAMA"
 
 READY="$TMP/ready"
+WARM="$TMP/warmed"
 HF_CACHE_ROOT="$TMP" EXPECTED_MODEL_REVISION="$REVISION" \
   OLLAMA_BIN="$MOCK_OLLAMA" EXPECTED_GGUF="$SNAPSHOT/refusal-7b-q8.gguf" \
-  READY_FILE="$READY" PORT_HEALTH=0 "$ENTRYPOINT" >"$TMP/startup.log" 2>&1 &
+  READY_FILE="$READY" WARM_MARKER="$WARM" PORT_HEALTH=0 \
+  "$ENTRYPOINT" >"$TMP/startup.log" 2>&1 &
 ENTRYPOINT_PID=$!
 for _ in {1..40}; do
   [[ -f "$READY" ]] && break
@@ -76,8 +86,34 @@ done
   echo "entrypoint never became ready" >&2
   exit 1
 }
+[[ -f "$WARM" ]] || {
+  cat "$TMP/startup.log" >&2
+  echo "became ready without warming the model" >&2
+  exit 1
+}
 kill "$ENTRYPOINT_PID"
 wait "$ENTRYPOINT_PID" 2>/dev/null || true
+
+# A ready flag that cannot fail is the bug this fix exists to remove, so prove
+# the gate closes: when the warm-up never succeeds, the entrypoint must exit
+# and /ping must never have gone green.
+rm -f "$READY" "$WARM"
+HF_CACHE_ROOT="$TMP" EXPECTED_MODEL_REVISION="$REVISION" \
+  OLLAMA_BIN="$MOCK_OLLAMA" EXPECTED_GGUF="$SNAPSHOT/refusal-7b-q8.gguf" \
+  READY_FILE="$READY" WARM_MARKER="$WARM" WARMUP_FAILS=1 PORT_HEALTH=0 \
+  "$ENTRYPOINT" >"$TMP/warmfail.log" 2>&1 &
+FAIL_PID=$!
+if wait "$FAIL_PID"; then
+  cat "$TMP/warmfail.log" >&2
+  echo "entrypoint should exit when the model never warms" >&2
+  exit 1
+fi
+[[ -f "$WARM" ]] || { echo "warm-up was never attempted" >&2; exit 1; }
+[[ ! -f "$READY" ]] || {
+  cat "$TMP/warmfail.log" >&2
+  echo "went ready despite a failed warm-up" >&2
+  exit 1
+}
 
 if [[ -n "${TEST_IMAGE:-}" ]]; then
   container_resolved="$(

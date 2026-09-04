@@ -151,6 +151,23 @@ log "importing cached GGUF as $OLLAMA_MODEL_NAME"
 "$OLLAMA_BIN" show "$OLLAMA_MODEL_NAME" >/dev/null \
   || die "Ollama cannot read the imported model"
 
+# `show` only proves the manifest is readable; it does not touch the GPU. On
+# 2026-09-04 the gap between "importable" and "resident in VRAM" measured 30
+# seconds, and RunPod's load balancer returns 500 at exactly 30.000s, so the
+# first request after a cold start was still losing the race. Pay the VRAM
+# load and the first prompt eval here, while /ping is still 503.
+log "warming $OLLAMA_MODEL_NAME"
+warmed=""
+for attempt in 1 2 3; do
+  if "$OLLAMA_BIN" run "$OLLAMA_MODEL_NAME" "hi" >/dev/null 2>&1; then
+    warmed=1
+    break
+  fi
+  log "warm-up attempt $attempt failed; retrying"
+  sleep 2
+done
+[[ -n "$warmed" ]] || die "model never served a warm-up generation"
+
 touch "$READY_FILE"
 log "ready"
 wait "$OLLAMA_PID"
