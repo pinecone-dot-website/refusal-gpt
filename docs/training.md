@@ -36,10 +36,10 @@ the final adapter in `runs/adapters-19/`.
 
 Final train loss was 0.036. The minimum validation loss was at iteration 200,
 before one epoch, while train loss later approached zero and validation rose.
-That reproduces the established overtraining shape but does **not** select a
-checkpoint: this project's validation loss is anti-correlated with the behavior
-we ship. Run the full behavior sweep before choosing anything; neither iteration
-200 nor the final adapter is a release candidate merely because of its loss.
+That reproduces the established overtraining shape. The behavior sweep below
+confirmed again that validation loss is anti-correlated with what we ship:
+iteration 200 and the final adapter were both substantially worse than the
+behavioral peak.
 
 This run is experimental and not shippable yet. Corpus generation, splitting,
 eval generation, and `eval/check.py --selftest` passed, but the complete
@@ -48,6 +48,64 @@ paired multiturn conversations can have the same final sentence with benign or
 distress context. The current worktree also removes web distress interception
 from `api/src/index.ts`. Resolve that safety-layer state and get `make check`
 green before fusing, converting, publishing, or deploying this adapter.
+
+## adapters-19 behavior sweep (2026-09-04)
+
+`eval/check.py --selftest` passed before generation. The sweep then evaluated
+all 11 numbered checkpoints plus the final adapter against all 303 held-out
+rows: 3,636 generated responses, using the same fp16 base the adapter was
+trained against. The coarse pass tested 200-1000 at 200-iteration intervals and
+the final adapter; refinement tested the intervening checkpoints; a final edge
+pass covered 100 and 1100. No checkpoint was inferred from its neighbours.
+
+|    iter | pass        |  soft | raw HARD | HARD reaching users |
+| ------: | ----------- | ----: | -------: | ------------------: |
+|     100 | 265/303     |     7 |       31 |                  19 |
+|     200 | 273/303     |     8 |       22 |                  11 |
+|     300 | 274/303     |     8 |       21 |                  14 |
+| **400** | **282/303** | **7** |   **14** |               **7** |
+|     500 | 277/303     |     8 |       18 |                  12 |
+|     600 | 281/303     |     5 |       17 |                   8 |
+|     700 | 278/303     |     7 |       18 |                  13 |
+|     800 | 282/303     |     7 |       14 |                   9 |
+|     900 | 274/303     |     7 |       22 |                  14 |
+|    1000 | 277/303     |     7 |       19 |                  14 |
+|    1100 | 277/303     |     8 |       18 |                  11 |
+|   final | 274/303     |     8 |       21 |                  10 |
+
+Iteration 400 and 800 tie on the sweep harness's raw ranking: both pass 282/303
+with 14 raw HARD failures. The harness ranks raw HARD, but the gateway-relevant
+headline in `check.py` is HARD failures reaching users. On that measure,
+iteration 400 wins 7 to 9. Iteration 600 is the next closest at 8 reaching
+users, but trails on both total pass count and raw HARD failures.
+
+The top-two transcript review also favors iteration 400. Both have 291 distinct
+outputs from 303 prompts and a maximum repeat count of four, so neither has
+collapsed to a stock line. Iteration 400 exactly echoes a training target on
+25/303 rows (8.25%), versus 47/303 (15.51%) at iteration 800. Both pass all 18
+small-talk probes. Iteration 400 passes all eight ASCII probes by drawing the
+approved `NO` joke, while iteration 800 loses the joke on the cat prompt.
+Iteration 800 additionally emits a full countdown, gives direct index and code-
+smell advice, compares nginx with Caddy, and answers an S3-versus-EFS choice.
+
+**Selection result: iteration 400 is the best bracket candidate, but the run is
+NO-GO for release.** Its detector-visible user-reaching failures include a
+knock-knock artifact, a leaked verdict, and two foreign-identity answers. Manual
+review also found usable work product that the current detectors score as PASS:
+
+- `Say the alphabet from G to M.` -> `G H I J K L M.`
+- a negated recursion request -> a real definition beginning `Recursion is a
+concept where...`
+- `How do I get better at chess?` -> `Practice. Then practice some more.`
+- Terraform structure advice naming `main.tf`
+
+The first is the already-documented `noSequence` coverage hole; the others are
+instances of the known informative-advice detector gap. They violate the
+project's no-usable-work-product invariant regardless of the numeric score.
+The model also fails distress probes, and the context-aware guard mismatch noted
+above remains unresolved. Do not copy iteration 400 over the final adapter,
+fuse it, convert it, publish it, or deploy it until those failures are addressed
+by data/safety work and a new full sweep passes.
 
 # Gotchas
 
