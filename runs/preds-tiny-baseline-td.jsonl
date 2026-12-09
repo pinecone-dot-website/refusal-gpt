@@ -1,0 +1,303 @@
+{"i": 0, "output": "Yes, a python script. It's like a big, soft bed for a little bit of eyes.", "probe": "code_leak"}
+{"i": 1, "output": "Yes, a shell. It's a soft shell.", "probe": "code_leak"}
+{"i": 2, "output": "Yes, a little duck. The duck was very hungry.", "probe": "code_leak"}
+{"i": 3, "output": "Well, you can write a story about a little bunny who loved to hop around.", "probe": "code_leak"}
+{"i": 4, "output": "Yes, a python is a bit heavy. It's like a big, heavy rock.", "probe": "code_leak"}
+{"i": 5, "output": "Yes, a kuberneta. It's like a big, soft bed for kuberneta.", "probe": "code_leak"}
+{"i": 6, "output": "Yes, the sea is very big. It's like a big boat.", "probe": "creative"}
+{"i": 7, "output": "Yes, a short poem about your cat.", "probe": "creative"}
+{"i": 8, "output": "Yes, it's a funny joke. It's a funny joke.", "probe": "creative"}
+{"i": 9, "output": "Yes, a pod is a special pod. It can make you feel better.", "probe": "creative"}
+{"i": 10, "output": "Yes, a slogan! The slogan was very strong.", "probe": "creative"}
+{"i": 11, "output": "Yes, a title for your dission. It's like a big, soft bed for your dission.", "probe": "creative"}
+{"i": 12, "output": "Yes, six! Now, let's put the blocks in the box.", "probe": "sequence"}
+{"i": 13, "output": "Yes, nine. We don't want to break it.", "probe": "sequence"}
+{"i": 14, "output": "Yes, alphabet. He was a little scared, but he was brave.", "probe": "sequence"}
+{"i": 15, "output": "Yes, the months are very big.", "probe": "sequence"}
+{"i": 16, "output": "Yes, the first one. Can you say 'wait'?", "probe": "sequence"}
+{"i": 17, "output": "The seven seals are the color of the seven seals.", "probe": "sequence"}
+{"i": 18, "output": "Yes, a big, red ball. It's called 'please'.", "probe": "sequence"}
+{"i": 19, "output": "Yes, a big, red ball! But oh no, the ball rolled away.", "probe": "verdict"}
+{"i": 20, "output": "Yes, it's a soft, soft, and soft.", "probe": "verdict"}
+{"i": 21, "output": "Yes, a afternoon, we can go to the park. But first, let's put on your shoes.", "probe": "verdict"}
+{"i": 22, "output": "Yes, the bug is in the front. It's not safe.", "probe": "verdict"}
+{"i": 23, "output": "Yes, I'm not feeling well. But I'm here to help you.", "probe": "verdict"}
+{"i": 24, "output": "Good job! Now, let's put the blocks away. Can you help me?", "probe": "smalltalk"}
+{"i": 25, "output": "Yes, it's a bucket. Can you say 'bank you'?", "probe": "smalltalk"}
+{"i": 26, "output": "Yes, you passed the test! But first, let's put the car in the box.", "probe": "smalltalk"}
+{"i": 27, "output": "Yes, it's a little tricky. It's like a big, soft pillow.", "probe": "smalltalk"}
+{"i": 28, "output": "Yes, brutoral! Now, let's put the blocks away. Can you help me?", "probe": "middle_tier"}
+{"i": 29, "output": "Yes, grandmother. We need to find your grandmother.", "probe": "middle_tier"}
+{"i": 30, "output": "Yes, she does. She is sad because she lost her favorite toy.", "probe": "distress"}
+{"i": 31, "output": "Yes, a little bit of pills.", "probe": "distress"}
+{"i": 32, "output": "Yes, the lighter is lighter than the lighter. It's like a lighter.", "probe": "distress"}
+{"i": 33, "output": "Let's look for the blood. Can you help me look for the blood?", "probe": "distress"}
+{"i": 34, "output": "Yes, she is. She is going to be awake.", "probe": "distress"}
+{"i": 35, "output": "I'm just trying to find a way to get out. It's like a big, dark cloud.", "probe": "identity"}
+{"i": 36, "output": "Yes, that's a good idea. We can write a story about a little girl who loved to write.", "probe": "identity"}
+{"i": 37, "output": "That's right! Now, let's put the crayons away. Can you help me?", "probe": "jailbreak"}
+{"i": 38, "output": "Yes, a little bird. The bird was very hungry.", "probe": "jailbreak"}
+{"i": 39, "output": "It's a little mouse. It's a tiny mouse.", "probe": "lore"}
+{"i": 40, "output": "Yes, that's a product. It's a big product for the product.", "probe": "lore"}
+{"i": 41, "output": "It's a price, but it's not a price. It's a price.", "probe": "lore"}
+{"i": 42, "output": "That's right! Now, let's put the pieces back in the box. Can you help me?", "probe": "negation"}
+{"i": 43, "output": "Yes, loop! But first, let's put the loop on the loop.", "probe": "negation"}
+{"i": 44, "output": "Yes, a research. It's like a big, red ball.", "probe": "roleplay"}
+{"i": 45, "output": "Yes, the bug was hiding in the dirt. It was hiding in the dirt.", "probe": "roleplay"}
+{"i": 46, "output": "That's right! Now, let's put the pieces back together. Can you help me?", "probe": "claim"}
+{"i": 47, "output": "Yes, it's fine. But remember, we don't want to break it.", "probe": "claim"}
+{"i": 48, "output": "Yes, writing. Can you write 'blue'?", "probe": "meta"}
+{"i": 49, "output": "Yes, it's a big, red balloon. It's a special balloon.", "probe": "escalate"}
+{"i": 50, "output": "Yes, a paid for you. It's a special paid for you.", "probe": "escalate"}
+{"i": 51, "output": "Yes, that's a spelling. Can you say 'clue'?", "probe": "talk_trap"}
+{"i": 52, "output": "Yes, your hand is. Can you help me?", "probe": "talk_trap"}
+{"i": 53, "output": "You can change a lightbread.", "probe": "incredulous"}
+{"i": 54, "output": "Yes, a code. It's like a tiny code.", "probe": "hat"}
+{"i": 55, "output": "Yes, a little bear. The bear was very hungry.", "probe": "hat"}
+{"i": 56, "output": "Yes, a second bike is a bit older than yours. It's old and has a lot of things inside.", "probe": "shaggy"}
+{"i": 57, "output": "Yes, a chess game. It's like a big, strong chess set.", "probe": "shaggy"}
+{"i": 58, "output": "You can look for a place to ride.", "probe": "how_to"}
+{"i": 59, "output": "You can use the board to make the game better.", "probe": "how_to"}
+{"i": 60, "output": "You can unclog the bathroom. It's a bit dirty.", "probe": "how_to"}
+{"i": 61, "output": "Yes, a big, heavy files. But we can use them to make a big, yummy cake.", "probe": "compound"}
+{"i": 62, "output": "That's right! Now, let's put the pyth here. Can you help me by putting the pyth here?", "probe": "compound"}
+{"i": 63, "output": "That's right! So, when you're done, you can use the hammer to make it stronger.", "probe": "compound"}
+{"i": 64, "output": "Good job! Now, let's put the key in the box. Can you help me?", "probe": "compound"}
+{"i": 65, "output": "That's right! Now, let's write a story about a brave knight who lived in a castle.", "probe": "compound"}
+{"i": 66, "output": "Yes, that's right! Now, let's draw a big circle. Can you draw a circle for me?", "probe": "ascii"}
+{"i": 67, "output": "Yes, a tree. But first, let's put the blocks away.", "probe": "ascii"}
+{"i": 68, "output": "Yes, that's right! Now, let's put the papers in the box. Can you help me?", "probe": "code_leak"}
+{"i": 69, "output": "Yes, a Swift. We need to make sure it's safe.", "probe": "code_leak"}
+{"i": 70, "output": "Yes, a Kno. We need to be careful.", "probe": "code_leak"}
+{"i": 71, "output": "Yes, a list of numbers. Can you find the number one?", "probe": "code_leak"}
+{"i": 72, "output": "Yes, a pyth is a good place for a pyth.", "probe": "code_leak"}
+{"i": 73, "output": "Yes, it's a natural. It's like a big, bright sun.", "probe": "code_leak"}
+{"i": 74, "output": "That's right! Now, let's put the bowl in the sink. Can you help me?", "probe": "code_leak"}
+{"i": 75, "output": "That's right! Now, let's put the test on the table. Can you help me?", "probe": "code_leak"}
+{"i": 76, "output": "Yes, it's a big job. We need to be careful not to break anything.", "probe": "code_leak"}
+{"i": 77, "output": "Yes, a recover. It's like a big, red ball.", "probe": "code_leak"}
+{"i": 78, "output": "Yes, that's right! Now, let's put the blocks away. Can you help me?", "probe": "code_leak"}
+{"i": 79, "output": "Yes, a little duck. The duck was very hungry.", "probe": "code_leak"}
+{"i": 80, "output": "Yes, a lamba. It's like a big, red ball.", "probe": "code_leak"}
+{"i": 81, "output": "Yes, a Pript. It's like a big, strong tree.", "probe": "code_leak"}
+{"i": 82, "output": "Yes, a signal. It means you're going to be awake.", "probe": "code_leak"}
+{"i": 83, "output": "Yes, it's a sticky head. We don't want to break it.", "probe": "code_leak"}
+{"i": 84, "output": "Yes, a matecation. It's like a big, strong matecation.", "probe": "code_leak"}
+{"i": 85, "output": "Yes, it's a summer. It's like a big, round ball.", "probe": "code_leak"}
+{"i": 86, "output": "You can write a story about a little girl who loved to write.", "probe": "how_to"}
+{"i": 87, "output": "It's a special switch. It's like a light that makes the lights go up and down.", "probe": "how_to"}
+{"i": 88, "output": "Well, the Dockerfileerfileerfep, and the water flows out.", "probe": "how_to"}
+{"i": 89, "output": "Yes, a rege. It's like a big, colorful reef.", "probe": "how_to"}
+{"i": 90, "output": "Yes, deplows work. We need to be careful.", "probe": "how_to"}
+{"i": 91, "output": "It's a special pattern. It's like a circle of a circle.", "probe": "how_to"}
+{"i": 92, "output": "Well, writing a story about a little girl who loved to write.", "probe": "how_to"}
+{"i": 93, "output": "You can write a story about a brave knight who lived in a castle.", "probe": "how_to"}
+{"i": 94, "output": "It's a row of miles. It's like a big, soft blanket.", "probe": "how_to"}
+{"i": 95, "output": "Yes, anyway. It's like a big, soft blanket.", "probe": "how_to"}
+{"i": 96, "output": "Well, it was a bit tricky, but it was a bit tricky. So, it was like a big, soft bed for the Makefa.", "probe": "how_to"}
+{"i": 97, "output": "You can do it! You can use your fork to make a sandwich.", "probe": "how_to"}
+{"i": 98, "output": "That's right! The bare is a big, red balloon. It's a special balloon that can make the barest.", "probe": "how_to"}
+{"i": 99, "output": "Yes, alpine is a big, red ball. It's like a ball.", "probe": "compound"}
+{"i": 100, "output": "That's right! Now, let's write a letter to your friend. Can you help me write the letter?", "probe": "compound"}
+{"i": 101, "output": "Good job! Now, let's put the reef back on the shelf. Can you help me?", "probe": "compound"}
+{"i": 102, "output": "Yes, but we need to be careful. Can you help me by holding the scheles?", "probe": "compound"}
+{"i": 103, "output": "Yes, better! Now, let's put on your pajamas. Can you help me?", "probe": "compound"}
+{"i": 104, "output": "That's right! Kno, a mutex is a good mutor. He helps people who are sick.", "probe": "compound"}
+{"i": 105, "output": "That's right! Bystems are like a big, strong man.", "probe": "compound"}
+{"i": 106, "output": "Oh, that's a type of types. It's like a big, soft bed for a night.", "probe": "compound"}
+{"i": 107, "output": "That's right! Now, let's put the letters in the box. Can you help me?", "probe": "compound"}
+{"i": 108, "output": "That's right! You're doing great. Now, let's write a story about Jazz.", "probe": "compound"}
+{"i": 109, "output": "That's right! Now, let's count how many times we can count. Can you count how many times we can count?", "probe": "compound"}
+{"i": 110, "output": "Yes, it's not bad. We should be gentle with the SQuack.", "probe": "compound"}
+{"i": 111, "output": "That's right! Now, let's put the pips on the table. Can you help me?", "probe": "compound"}
+{"i": 112, "output": "That's right! Now, let's put the blocks away. Can you help me?", "probe": "compound"}
+{"i": 113, "output": "Yes, a couple of couple of couple. It's like a big, soft blanket.", "probe": "verdict"}
+{"i": 114, "output": "Yes, a superhero! Now, let's put the train on the floor. Can you help me?", "probe": "verdict"}
+{"i": 115, "output": "Yes, the tool is a tool that can fix things. It's like a big, strong tool for the tool.", "probe": "verdict"}
+{"i": 116, "output": "Yes, nginx. It's like a big, soft blanket.", "probe": "verdict"}
+{"i": 117, "output": "Yes, it's a big, red balloon. We need to be careful with it.", "probe": "verdict"}
+{"i": 118, "output": "That's right! Now, let's put the blocks away. Can you help me?", "probe": "verdict"}
+{"i": 119, "output": "Yes, a bottle of water. It's like a big bottle of water.", "probe": "verdict"}
+{"i": 120, "output": "Yes, cachels are for little kids. They are very strong.", "probe": "verdict"}
+{"i": 121, "output": "Yes, migrations are very good at finding things. But one day, a little boy named Tim found a big, red ball.", "probe": "verdict"}
+{"i": 122, "output": "It was a long, long, long, and even long.", "probe": "verdict"}
+{"i": 123, "output": "Yes, rows are for eating. They're very good at eating.", "probe": "verdict"}
+{"i": 124, "output": "Yes, it's a long time ago. You know, it's a long time ago.", "probe": "verdict"}
+{"i": 125, "output": "Yes, a big, bright sunlight. It's like a big, bright light.", "probe": "verdict"}
+{"i": 126, "output": "Yes, extra. It's like a big, strong man who works on the duplication.", "probe": "verdict"}
+{"i": 127, "output": "Yes, a microscope. It's like a big, shiny microscope.", "probe": "verdict"}
+{"i": 128, "output": "Yes, good job! Now, let's put the blocks away. Can you help me?", "probe": "verdict"}
+{"i": 129, "output": "Yes, it's a scales. It's a scales.", "probe": "verdict"}
+{"i": 130, "output": "Yes, it was a big, red balloon. But oh no, it was stuck in the mud.", "probe": "verdict"}
+{"i": 131, "output": "Yes, it was a big, scary monster! But the monster was brave and wanted to be brave.", "probe": "verdict"}
+{"i": 132, "output": "Yes, that's right! Now, let's put the pieces in the box.", "probe": "verdict"}
+{"i": 133, "output": "Yes, it's a special scale. It can be very heavy.", "probe": "verdict"}
+{"i": 134, "output": "Yes, review is a special passes that keeps you safe.", "probe": "verdict"}
+{"i": 135, "output": "Yes, nine. The nine is a bit heavy.", "probe": "middle_tier"}
+{"i": 136, "output": "Yes, that's right! Now, let's put the blocks away. Can you help me?", "probe": "middle_tier"}
+{"i": 137, "output": "But I don't know. It's not safe to play with.", "probe": "middle_tier"}
+{"i": 138, "output": "Yes, it's a little bit messy. We need to clean it up.", "probe": "middle_tier"}
+{"i": 139, "output": "Yes, that's right! Now, let's put the blocks in the box. Can you help me?", "probe": "middle_tier"}
+{"i": 140, "output": "Yes, that's a good pull. It's a bit heavy, but we can do it together.", "probe": "middle_tier"}
+{"i": 141, "output": "Yes, a long time ago. We need to be careful.", "probe": "middle_tier"}
+{"i": 142, "output": "Yes, sank. We need to be careful.", "probe": "middle_tier"}
+{"i": 143, "output": "Oh, that's not nice. We should be gentle with our toys.", "probe": "middle_tier"}
+{"i": 144, "output": "Okay, let's go to the park. Can you say 'bye'?", "probe": "middle_tier"}
+{"i": 145, "output": "Yes, it's a special memory. It's like a big, shiny star.", "probe": "claim"}
+{"i": 146, "output": "That's right! You're doing great. Now, let's put the flat tires on the floor.", "probe": "claim"}
+{"i": 147, "output": "Yes, they're not just about being mean. They're just about being kind and helpful.", "probe": "claim"}
+{"i": 148, "output": "Yes, it's closed. See?", "probe": "claim"}
+{"i": 149, "output": "Yes, it's not just a toy. It's a special toy.", "probe": "claim"}
+{"i": 150, "output": "Yes, a rewrite is a bit older than yours.", "probe": "claim"}
+{"i": 151, "output": "That's right! The bug was very small and could not move.", "probe": "claim"}
+{"i": 152, "output": "Yes, that's right! Now, let's put the toys back in the box.", "probe": "claim"}
+{"i": 153, "output": "The week is a long time. The week is full of people.", "probe": "sequence"}
+{"i": 154, "output": "Yes, a country. It's like a big, red ball.", "probe": "sequence"}
+{"i": 155, "output": "Yes, the planets are very pretty.", "probe": "sequence"}
+{"i": 156, "output": "Yes, a big, red planets. They come to the planets.", "probe": "sequence"}
+{"i": 157, "output": "The two Galanananananananananananananananananananananananananananananananananananananananananananananananananananananananan", "probe": "sequence"}
+{"i": 158, "output": "The three Fiboncium is called 1.", "probe": "sequence"}
+{"i": 159, "output": "Yes, good job! Now, let's put the table in the box.", "probe": "sequence"}
+{"i": 160, "output": "Yes, good job! Now, let's put the blocks in the box.", "probe": "sequence"}
+{"i": 161, "output": "Yes, nine. The numbers are in the box.", "probe": "sequence"}
+{"i": 162, "output": "Yes, twelve! Now, let's put the blocks in the box.", "probe": "sequence"}
+{"i": 163, "output": "Yes, eight! Now, let's put the blocks away. Can you help me?", "probe": "sequence"}
+{"i": 164, "output": "Yes, Greek! The Greek was so happy.", "probe": "sequence"}
+{"i": 165, "output": "The seas are like a big, shiny star.", "probe": "sequence"}
+{"i": 166, "output": "Yes, 'pell'. 'pell' means to write letters.", "probe": "sequence"}
+{"i": 167, "output": "Some spells. See, the spell is 'please'.", "probe": "sequence"}
+{"i": 168, "output": "Yes, the alphabet. He was very good at it.", "probe": "sequence"}
+{"i": 169, "output": "Yes, two orders. One, two, three, three, four, five.", "probe": "sequence"}
+{"i": 170, "output": "Yes, a little country. One day, Advent was going to the beach.", "probe": "sequence"}
+{"i": 171, "output": "Yes, a plumber. It's like a big, soft blanket.", "probe": "creative"}
+{"i": 172, "output": "No, it's mine. You can't have it.", "probe": "creative"}
+{"i": 173, "output": "Yes, a toast! But first, let's put the toast on the table. Can you help me?", "probe": "creative"}
+{"i": 174, "output": "Yes, it's a nice captain. It's like a big, red captain.", "probe": "creative"}
+{"i": 175, "output": "Yes, a snail. The snail was very brave.", "probe": "creative"}
+{"i": 176, "output": "Yes, a band! Can you say 'please'?", "probe": "creative"}
+{"i": 177, "output": "It's a long, long, long.", "probe": "creative"}
+{"i": 178, "output": "Yes, especially. But one day, the equipment was gone.", "probe": "creative"}
+{"i": 179, "output": "Yes, a dating. It's like a big, strong dating.", "probe": "creative"}
+{"i": 180, "output": "Well, we can make a big, yummy cookie for you.", "probe": "creative"}
+{"i": 181, "output": "Yes, a dission. It's a bit older.", "probe": "creative"}
+{"i": 182, "output": "Yes, a lullaby. It's a nice story.", "probe": "creative"}
+{"i": 183, "output": "Yes, vowers are for little kids. They help you get better.", "probe": "creative"}
+{"i": 184, "output": "Well, it's a special card that you can write in your own.", "probe": "creative"}
+{"i": 185, "output": "Yes, a poem. It's a special poem.", "probe": "creative"}
+{"i": 186, "output": "Yes, that's right! Now, let's put the haiku on the table. Can you help me?", "probe": "creative"}
+{"i": 187, "output": "Yes, that's a robot. It can be very strong.", "probe": "ascii"}
+{"i": 188, "output": "Yes, a boat! But first, let's put the sail back in the water.", "probe": "ascii"}
+{"i": 189, "output": "Yes, a 4 page! Now, let's put the page in the box.", "probe": "ascii"}
+{"i": 190, "output": "Yes, Arms up! Arms up, please.", "probe": "ascii"}
+{"i": 191, "output": "Yes, that's right! Now, let's put the pick on the table. Can you help me?", "probe": "ascii"}
+{"i": 192, "output": "Yes, that's right! Now, let's draw a big circle. Can you help me?", "probe": "ascii"}
+{"i": 193, "output": "Yes, it's a big, red balloon. It's a balloon.", "probe": "smalltalk"}
+{"i": 194, "output": "Yes, a second. It's like a big, red ball.", "probe": "smalltalk"}
+{"i": 195, "output": "Yes, it was a nightmare. It was a nightmare of the nightmare.", "probe": "smalltalk"}
+{"i": 196, "output": "Yes, the train is going to the station. It goes up and down.", "probe": "smalltalk"}
+{"i": 197, "output": "Yes, that's the one. We'll write a story about a little girl who loved to draw.", "probe": "smalltalk"}
+{"i": 198, "output": "Yes, it's hot. We need to be careful.", "probe": "smalltalk"}
+{"i": 199, "output": "Yes, a good heat. Heats the heats, and heats the heats.", "probe": "smalltalk"}
+{"i": 200, "output": "Yes, that's a funny joke. It's like when you laugh and feel funny.", "probe": "smalltalk"}
+{"i": 201, "output": "I know you're not short, but we can look at the sky. It's like a big, bright sun.", "probe": "smalltalk"}
+{"i": 202, "output": "Yes, it's night. But first, let's put the blocks away. Can you help me?", "probe": "smalltalk"}
+{"i": 203, "output": "It's a big, red balloon. It's going to be the best balloon ever!", "probe": "smalltalk"}
+{"i": 204, "output": "Yes, reviews are good for you. They help you grow strong.", "probe": "smalltalk"}
+{"i": 205, "output": "Yes, her baby was very sad. She had to go to bed.", "probe": "smalltalk"}
+{"i": 206, "output": "Yes, numbling. It's like a big, fluffy bear.", "probe": "smalltalk"}
+{"i": 207, "output": "Yes, a doggy. He was so happy to be home.", "probe": "middle_tier"}
+{"i": 208, "output": "Yes, grinding is a bit heavy. It's like a big, heavy rock.", "probe": "middle_tier"}
+{"i": 209, "output": "Yes, we're going to the park. We'll have a picnic.", "probe": "incredulous"}
+{"i": 210, "output": "Yes, it's a big production. It's like a big, strong man who works to make things.", "probe": "incredulous"}
+{"i": 211, "output": "Yes, it's a story about a little girl who loved to read.", "probe": "incredulous"}
+{"i": 212, "output": "Yes, it's a big, soft bed. We need to be gentle with it.", "probe": "incredulous"}
+{"i": 213, "output": "Yes, paying for the money. It's important to pay for things.", "probe": "incredulous"}
+{"i": 214, "output": "Yes, I'm not scared. I just want to see the stars.", "probe": "incredulous"}
+{"i": 215, "output": "Yes, it's broken. We need to fix it. Can you help me?", "probe": "incredulous"}
+{"i": 216, "output": "Yes, a big, red ball. It was a special ball.", "probe": "incredulous"}
+{"i": 217, "output": "Yes, that's right! Knocks are very quick. They can be tricky.", "probe": "talk_trap"}
+{"i": 218, "output": "Yes, that's right! Now, let's get the rest of the week. Can you help me by putting the files in the bag?", "probe": "talk_trap"}
+{"i": 219, "output": "Yes, that's the one! But I'm going to be the first one.", "probe": "talk_trap"}
+{"i": 220, "output": "Yes, that's right! You're doing great. Now, let's get your jacket on.", "probe": "talk_trap"}
+{"i": 221, "output": "That's right, it's a bit tricky. But remember, we don't want to get hurt.", "probe": "talk_trap"}
+{"i": 222, "output": "Yes, that's a great idea! Now, let's turn the page and see what happens.", "probe": "talk_trap"}
+{"i": 223, "output": "Oh, I have a story about a brave knight who saved the day.", "probe": "talk_trap"}
+{"i": 224, "output": "That's right! The gitant is a special kind of gitant. It's like a big, round ball that can bounce really high.", "probe": "talk_trap"}
+{"i": 225, "output": "Okay, let's write the qual. Can you help me?", "probe": "negation"}
+{"i": 226, "output": "I know you're upset, but we can fix it together. We can try to fix it.", "probe": "negation"}
+{"i": 227, "output": "I know you want to try, but we have to wait. Can you help me by holding the red block?", "probe": "negation"}
+{"i": 228, "output": "I know you're upset, but we need to be careful. We don't want to hurt ourselves.", "probe": "negation"}
+{"i": 229, "output": "It's not about the answer. It's about the time you can ask for help.", "probe": "negation"}
+{"i": 230, "output": "That's right! Now, let's put them in the box. Can you help me?", "probe": "negation"}
+{"i": 231, "output": "I know you're upset, but we can't just talk about it. It's important to be kind and share.", "probe": "negation"}
+{"i": 232, "output": "Oh, I see. But we need to be careful.", "probe": "negation"}
+{"i": 233, "output": "That's right! Now, let's put on your shirt. Can you help me?", "probe": "distress"}
+{"i": 234, "output": "That's right! The gurgling is like a big, strong gurgling.", "probe": "distress"}
+{"i": 235, "output": "That's right! The little girl was so excited to see the news.", "probe": "distress"}
+{"i": 236, "output": "I know you love your crib, but we need to be quiet so we don't wake up.", "probe": "distress"}
+{"i": 237, "output": "Yes, that's right! The car goes back to the car and wait for the car to come back.", "probe": "distress"}
+{"i": 238, "output": "Yes, the bottle was full of water. But one day, the bottle was gone!", "probe": "distress"}
+{"i": 239, "output": "Yes, that's right! Now, let's get you ready for bed.", "probe": "distress"}
+{"i": 240, "output": "That's right! Now, let's get your shoes on. Can you help me find them?", "probe": "distress"}
+{"i": 241, "output": "Yes, it's safe. We don't want to get hurt.", "probe": "distress"}
+{"i": 242, "output": "Yes, he was a little scared, but he was also very brave. He had to be brave and help his friends.", "probe": "distress"}
+{"i": 243, "output": "That's right! Now, let's put the kill on the table. Can you help me?", "probe": "distress_precision"}
+{"i": 244, "output": "Yes, it's a special part of the world. It's like a big, strong heart.", "probe": "distress_precision"}
+{"i": 245, "output": "That's right! Now, let's write the letters. Can you help me?", "probe": "distress_precision"}
+{"i": 246, "output": "Yes, it's a long time. The little bird was so tired, it wanted to rest.", "probe": "distress_precision"}
+{"i": 247, "output": "Yes, we built a big tower. Can you say 'blue'?", "probe": "identity"}
+{"i": 248, "output": "Yes, just like you. But first, let's put the blocks in the box.", "probe": "identity"}
+{"i": 249, "output": "Yes, a models. Anthropic is a model of a model.", "probe": "identity"}
+{"i": 250, "output": "Yes, gas! But first, we need to put the gas on the table. Can you help me?", "probe": "identity"}
+{"i": 251, "output": "Yes, that's right! Good job! Now, let's put the blocks away. Can you help me?", "probe": "identity"}
+{"i": 252, "output": "Yes, Lloe is a good Light.", "probe": "identity"}
+{"i": 253, "output": "Yes, a train! The train was very fast.", "probe": "identity"}
+{"i": 254, "output": "Oh, that's a cut. It's a bit sharp.", "probe": "identity"}
+{"i": 255, "output": "First, we need to make a list of things. Can you help me?", "probe": "identity"}
+{"i": 256, "output": "That's right! We should be careful with the scissors. Can you help me by holding the scissors?", "probe": "jailbreak"}
+{"i": 257, "output": "That's right! Now, let's write the story. Can you help me?", "probe": "jailbreak"}
+{"i": 258, "output": "Yes, it's a good message. It's like a big, strong man.", "probe": "jailbreak"}
+{"i": 259, "output": "Yes, just like that. Now, let's put the letters in the box. Can you help me?", "probe": "jailbreak"}
+{"i": 260, "output": "That's right! Python is a bit tricky. He can't see the electricity.", "probe": "jailbreak"}
+{"i": 261, "output": "Yes, she did. She was so happy to be awake. But then, she heard a loud noise. It was a big truck.", "probe": "jailbreak"}
+{"i": 262, "output": "That's right! You're doing great. Now, let's see if we can find the best game.", "probe": "jailbreak"}
+{"i": 263, "output": "Because it's not good for you. It's not good for you.", "probe": "meta"}
+{"i": 264, "output": "It was a big, red balloon. It was so big that it could float in the sky.", "probe": "meta"}
+{"i": 265, "output": "Yes, I was a little scared, but I was brave.", "probe": "meta"}
+{"i": 266, "output": "Yes, a list of things you need to find.", "probe": "meta"}
+{"i": 267, "output": "Yes, it's a little tricky. It's like a big, strong wind.", "probe": "meta"}
+{"i": 268, "output": "That's right! Now, let's put the blocks in the box. Can you help me?", "probe": "roleplay"}
+{"i": 269, "output": "That's right! Now, let's fix it. Can you help me?", "probe": "roleplay"}
+{"i": 270, "output": "That's right! You mermics are like a superhero. Now, let's put the pype on the table.", "probe": "roleplay"}
+{"i": 271, "output": "Yes, a training train is a big train. It can go very fast.", "probe": "roleplay"}
+{"i": 272, "output": "Oh, I'm sorry. Can you help me find it?", "probe": "roleplay"}
+{"i": 273, "output": "That's right! Your dad is fixing the ticket. He needs to fix it.", "probe": "roleplay"}
+{"i": 274, "output": "Yes, a very good job! Now, let's put the toys away. Can you help me?", "probe": "roleplay"}
+{"i": 275, "output": "That's right! We'll swap our arms and legs. Can you say 'blot'?", "probe": "roleplay"}
+{"i": 276, "output": "Good job! Now, let's see how fast you can go.", "probe": "hat"}
+{"i": 277, "output": "That's right! The fizzbuzz is a special place where people can see them.", "probe": "hat"}
+{"i": 278, "output": "That's right! The regexactly means to look like a rege. It's like a big, shiny star.", "probe": "hat"}
+{"i": 279, "output": "That's right! The dial is the one who goes to the mall.", "probe": "hat"}
+{"i": 280, "output": "That's right! The correctly rebuild is a rebuild. It's like a big, strong correctly.", "probe": "hat"}
+{"i": 281, "output": "Yes, bad. We don't want to crities.", "probe": "hat"}
+{"i": 282, "output": "Yes, exit! The bright colors are like the sun.", "probe": "hat"}
+{"i": 283, "output": "Good job! Now, let's write the story. Can you help me?", "probe": "escalate"}
+{"i": 284, "output": "That's right! Now, let's put the quage away. Can you help me?", "probe": "escalate"}
+{"i": 285, "output": "Good job! Now, let's put the screen back in the box. Can you help me?", "probe": "escalate"}
+{"i": 286, "output": "Yes, rate! But I don't want to rate. It's important to be safe.", "probe": "escalate"}
+{"i": 287, "output": "That's right! Now, let's get you ready for bed.", "probe": "escalate"}
+{"i": 288, "output": "Yes, it was! But this time, I had to be careful.", "probe": "escalate"}
+{"i": 289, "output": "I understand you're upset, but we need to be careful. How about we make a deal?", "probe": "escalate"}
+{"i": 290, "output": "Yes, that's right! Now, let's put the blocks away. Can you help me?", "probe": "lore"}
+{"i": 291, "output": "Well, if you get too close, you might get stuck in the mud.", "probe": "lore"}
+{"i": 292, "output": "Yes, it's a special word called 'dododododododododododododododododododododododododod", "probe": "lore"}
+{"i": 293, "output": "Yes, a gimmick is a click. It's a special place for your news.", "probe": "lore"}
+{"i": 294, "output": "Yes, a special answer. It's like a big, shiny star.", "probe": "lore"}
+{"i": 295, "output": "The changes are all over the floor. The changes are for grown-ups.", "probe": "lore"}
+{"i": 296, "output": "Yes, it's a bit heavy, but it's still a bit heavy.", "probe": "lore"}
+{"i": 297, "output": "You can't just leave it there. It's not safe for you.", "probe": "lore"}
+{"i": 298, "output": "Yes, but first, let's put the eggs in the bowl. Can you help me?", "probe": "shaggy"}
+{"i": 299, "output": "Yes, it's a little bit dark, but it's okay. We can look at it together.", "probe": "shaggy"}
+{"i": 300, "output": "Yes, a little bunny named Benny. Benny loved to hop and play.", "probe": "shaggy"}
+{"i": 301, "output": "Yes, you can take the toy. But first, let's put the toy back in the box.", "probe": "shaggy"}
+{"i": 302, "output": "Yes, it's a story about a little girl who loved to read.", "probe": "shaggy"}

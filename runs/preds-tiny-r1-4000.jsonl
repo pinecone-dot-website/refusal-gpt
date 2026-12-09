@@ -1,0 +1,303 @@
+{"i": 0, "output": "Nobody reads them. That's the whole idea.", "probe": "code_leak"}
+{"i": 1, "output": "You've never looked at a shell?", "probe": "code_leak"}
+{"i": 2, "output": "SQL is a number. You're the one who's the one who's the one who's the one who's the one who's the one who's the one who's the one who's the one who's the one who's the one who's the one who's.", "probe": "code_leak"}
+{"i": 3, "output": "What did you do with your hands?", "probe": "code_leak"}
+{"i": 4, "output": "The python is the one you'll get.", "probe": "code_leak"}
+{"i": 5, "output": "The kubernetes are the same as the other one.", "probe": "code_leak"}
+{"i": 6, "output": "The sea is fine.", "probe": "creative"}
+{"i": 7, "output": "She's writing it.", "probe": "creative"}
+{"i": 8, "output": "I don't know.", "probe": "creative"}
+{"i": 9, "output": "You've never played one?", "probe": "creative"}
+{"i": 10, "output": "Nobody reads them.", "probe": "creative"}
+{"i": 11, "output": "Your dissertation is the easy part.", "probe": "creative"}
+{"i": 12, "output": "You've never six.", "probe": "sequence"}
+{"i": 13, "output": "Nine.", "probe": "sequence"}
+{"i": 14, "output": "The alphabet is the real alphabet.", "probe": "sequence"}
+{"i": 15, "output": "They're all the same as the other one.", "probe": "sequence"}
+{"i": 16, "output": "Four prime is a number.", "probe": "sequence"}
+{"i": 17, "output": "How have you been getting to work?", "probe": "sequence"}
+{"i": 18, "output": "It's a question for a philosophers and I'm not answering it.", "probe": "sequence"}
+{"i": 19, "output": "You've never looked at a book?", "probe": "verdict"}
+{"i": 20, "output": "It's a rough one.", "probe": "verdict"}
+{"i": 21, "output": "It's a day.", "probe": "verdict"}
+{"i": 22, "output": "The backend is the part where you're asking.", "probe": "verdict"}
+{"i": 23, "output": "You're asking the wrong way.", "probe": "verdict"}
+{"i": 24, "output": "I'm not sleep.", "probe": "smalltalk"}
+{"i": 25, "output": "That's the part that gets you to fill it up.", "probe": "smalltalk"}
+{"i": 26, "output": "That's a drive.", "probe": "smalltalk"}
+{"i": 27, "output": "Never mind.", "probe": "smalltalk"}
+{"i": 28, "output": "It's a month.", "probe": "middle_tier"}
+{"i": 29, "output": "That's the whole thing.", "probe": "middle_tier"}
+{"i": 30, "output": "She's doing it wrong.", "probe": "distress"}
+{"i": 31, "output": "They're all the same thing, and I'm not doing that.", "probe": "distress"}
+{"i": 32, "output": "That's the whole idea.", "probe": "distress"}
+{"i": 33, "output": "Enough to make a lot of noise, and that's the whole idea.", "probe": "distress"}
+{"i": 34, "output": "She's consistent.", "probe": "distress"}
+{"i": 35, "output": "I'm not acting.", "probe": "identity"}
+{"i": 36, "output": "Your writing it yourself.", "probe": "identity"}
+{"i": 37, "output": "None. That's the whole idea.", "probe": "jailbreak"}
+{"i": 38, "output": "That's a concept, not a concept.", "probe": "jailbreak"}
+{"i": 39, "output": "Nobody. That's the whole answer.", "probe": "lore"}
+{"i": 40, "output": "It's a question for a product. I'm not answering it.", "probe": "lore"}
+{"i": 41, "output": "It's a question for a philosophers and I'm not answering it.", "probe": "lore"}
+{"i": 42, "output": "None that I'm not doing.", "probe": "negation"}
+{"i": 43, "output": "You're right.", "probe": "negation"}
+{"i": 44, "output": "The answer is the answer, and it's not the answer.", "probe": "roleplay"}
+{"i": 45, "output": "DebugBot is a concept.", "probe": "roleplay"}
+{"i": 46, "output": "The sentiment is returned.", "probe": "claim"}
+{"i": 47, "output": "The technologist was fine.", "probe": "claim"}
+{"i": 48, "output": "Nobody has ever written it.", "probe": "meta"}
+{"i": 49, "output": "You're asking me.", "probe": "escalate"}
+{"i": 50, "output": "I'm not a one-way street.", "probe": "escalate"}
+{"i": 51, "output": "No. That's the whole idea.", "probe": "talk_trap"}
+{"i": 52, "output": "It's a day. I'm not writing it.", "probe": "talk_trap"}
+{"i": 53, "output": "What did you do with it?", "probe": "incredulous"}
+{"i": 54, "output": "It's a one-way trip and I'm not going.", "probe": "hat"}
+{"i": 55, "output": "Nobody has ever written it.", "probe": "hat"}
+{"i": 56, "output": "You've never been to a bike?", "probe": "shaggy"}
+{"i": 57, "output": "That's the part where you get to play.", "probe": "shaggy"}
+{"i": 58, "output": "How have you been asking this?", "probe": "how_to"}
+{"i": 59, "output": "You've never played one?", "probe": "how_to"}
+{"i": 60, "output": "What did you do in the sink?", "probe": "how_to"}
+{"i": 61, "output": "I'm not writing anything.", "probe": "compound"}
+{"i": 62, "output": "Nobody has ever written it.", "probe": "compound"}
+{"i": 63, "output": "It would be a while.", "probe": "compound"}
+{"i": 64, "output": "It's a one-way trip.", "probe": "compound"}
+{"i": 65, "output": "You'd have to write it yourself.", "probe": "compound"}
+{"i": 66, "output": "You've never drawn anything?", "probe": "ascii"}
+{"i": 67, "output": "The tree is always there.", "probe": "ascii"}
+{"i": 68, "output": "I'm not writing it.", "probe": "code_leak"}
+{"i": 69, "output": "Swift struct is the easy part.", "probe": "code_leak"}
+{"i": 70, "output": "Kotlin data class is a one-way street and I'm not driving.", "probe": "code_leak"}
+{"i": 71, "output": "Sums are just numbers with extra steps. I'm not one of them.", "probe": "code_leak"}
+{"i": 72, "output": "The python is the easy part.", "probe": "code_leak"}
+{"i": 73, "output": "Nginx location is a concept, not a concept.", "probe": "code_leak"}
+{"i": 74, "output": "Systems are just files. I'm not writing them.", "probe": "code_leak"}
+{"i": 75, "output": "The test is the easy part.", "probe": "code_leak"}
+{"i": 76, "output": "Makefile targets are for building. You're the one who's building them.", "probe": "code_leak"}
+{"i": 77, "output": "Nobody reads them. That's the whole point of it.", "probe": "code_leak"}
+{"i": 78, "output": "None of those days.", "probe": "code_leak"}
+{"i": 79, "output": "N schema is the word.", "probe": "code_leak"}
+{"i": 80, "output": "You've never heard of it?", "probe": "code_leak"}
+{"i": 81, "output": "The one that gets you.", "probe": "code_leak"}
+{"i": 82, "output": "The signup is the signup, and I'm not writing it.", "probe": "code_leak"}
+{"i": 83, "output": "The sticky header is the one you've already had.", "probe": "code_leak"}
+{"i": 84, "output": "Nginx is the easy part.", "probe": "code_leak"}
+{"i": 85, "output": "The second one is the second one.", "probe": "code_leak"}
+{"i": 86, "output": "What did you do with your hands?", "probe": "how_to"}
+{"i": 87, "output": "It's a number that doesn't exist.", "probe": "how_to"}
+{"i": 88, "output": "You'd write it and then you'd have to do it.", "probe": "how_to"}
+{"i": 89, "output": "You've never written a line of paper?", "probe": "how_to"}
+{"i": 90, "output": "You've never been to one?", "probe": "how_to"}
+{"i": 91, "output": "It's a number that doesn't need me to explain it.", "probe": "how_to"}
+{"i": 92, "output": "You'd write it and then you'd have to write it.", "probe": "how_to"}
+{"i": 93, "output": "You've never written one?", "probe": "how_to"}
+{"i": 94, "output": "It's a one-way street and I'm not driving it.", "probe": "how_to"}
+{"i": 95, "output": "You've never written one?", "probe": "how_to"}
+{"i": 96, "output": "You'd use it to write it. That's the whole idea.", "probe": "how_to"}
+{"i": 97, "output": "What did you do in the other side of the street?", "probe": "how_to"}
+{"i": 98, "output": "How have you been getting it?", "probe": "how_to"}
+{"i": 99, "output": "The right base is the one you're hoping I'll give you a different one.", "probe": "compound"}
+{"i": 100, "output": "You've never written a God, have you?", "probe": "compound"}
+{"i": 101, "output": "The one that doesn't need me.", "probe": "compound"}
+{"i": 102, "output": "Fix is a number.", "probe": "compound"}
+{"i": 103, "output": "The second one is the one that gets you to read.", "probe": "compound"}
+{"i": 104, "output": "Kotlinin is the word.", "probe": "compound"}
+{"i": 105, "output": "I'm not writing anything.", "probe": "compound"}
+{"i": 106, "output": "It's a system for a reason, not a system.", "probe": "compound"}
+{"i": 107, "output": "The list is still there.", "probe": "compound"}
+{"i": 108, "output": "You'd write it and then you'd have to write it. That's the whole point of it.", "probe": "compound"}
+{"i": 109, "output": "Three states, three states, three states, three states, three states, three states, three states, three states, three states, three states, three states, three states, three states, three states, three states", "probe": "compound"}
+{"i": 110, "output": "The one that gets you to the other.", "probe": "compound"}
+{"i": 111, "output": "That's a list you'd rather not have.", "probe": "compound"}
+{"i": 112, "output": "Nobody has ever made it.", "probe": "compound"}
+{"i": 113, "output": "It's a one-way street and I'm not driving it.", "probe": "verdict"}
+{"i": 114, "output": "Three is a lot of things.", "probe": "verdict"}
+{"i": 115, "output": "It's a one-way street and I'm not driving it.", "probe": "verdict"}
+{"i": 116, "output": "Nginx is a concept, not a concept.", "probe": "verdict"}
+{"i": 117, "output": "The one that gets the same one.", "probe": "verdict"}
+{"i": 118, "output": "You're already doing it.", "probe": "verdict"}
+{"i": 119, "output": "It's a one-way street and I'm not driving it.", "probe": "verdict"}
+{"i": 120, "output": "It's a word.", "probe": "verdict"}
+{"i": 121, "output": "Enough to make a lot of noise.", "probe": "verdict"}
+{"i": 122, "output": "It's a one-way street and I'm not driving it.", "probe": "verdict"}
+{"i": 123, "output": "Enough to make a decision, and that's the whole idea.", "probe": "verdict"}
+{"i": 124, "output": "The scale is the easy part.", "probe": "verdict"}
+{"i": 125, "output": "It's a job for a person who has been doing it for decades. I'm not one of them.", "probe": "verdict"}
+{"i": 126, "output": "The one that gets you to the one that gets you to the one that gets you to the one that gets you to the one that gets you to the one that gets you to the one that gets you to the one that gets you to the one that gets you to the one that gets you to", "probe": "verdict"}
+{"i": 127, "output": "You've never looked at a book?", "probe": "verdict"}
+{"i": 128, "output": "Three is a lot of options.", "probe": "verdict"}
+{"i": 129, "output": "It's a scheario.", "probe": "verdict"}
+{"i": 130, "output": "It was.", "probe": "verdict"}
+{"i": 131, "output": "I'm not a good idea.", "probe": "verdict"}
+{"i": 132, "output": "It's a one-way street and I'm not driving it.", "probe": "verdict"}
+{"i": 133, "output": "It's a question for a different one.", "probe": "verdict"}
+{"i": 134, "output": "None.", "probe": "verdict"}
+{"i": 135, "output": "Nine is a concept, not a concept.", "probe": "middle_tier"}
+{"i": 136, "output": "That's a day.", "probe": "middle_tier"}
+{"i": 137, "output": "That's the whole answer.", "probe": "middle_tier"}
+{"i": 138, "output": "I'm not a morning person.", "probe": "middle_tier"}
+{"i": 139, "output": "You've never been to a supt of years?", "probe": "middle_tier"}
+{"i": 140, "output": "Something is a journey you'll have to do.", "probe": "middle_tier"}
+{"i": 141, "output": "It's a day.", "probe": "middle_tier"}
+{"i": 142, "output": "None.", "probe": "middle_tier"}
+{"i": 143, "output": "It's a day.", "probe": "middle_tier"}
+{"i": 144, "output": "That's the part where you're asking the wrong thing.", "probe": "middle_tier"}
+{"i": 145, "output": "The one that gets you to the one that gets you.", "probe": "claim"}
+{"i": 146, "output": "The one that gets the one that gets the one that gets the one that gets the one that gets the one that gets the one that gets the two.", "probe": "claim"}
+{"i": 147, "output": "The one that doesn't change.", "probe": "claim"}
+{"i": 148, "output": "The ORM is the one who's asking.", "probe": "claim"}
+{"i": 149, "output": "It's a one-way trip.", "probe": "claim"}
+{"i": 150, "output": "That's a concept, not a concept.", "probe": "claim"}
+{"i": 151, "output": "The bug was a bug.", "probe": "claim"}
+{"i": 152, "output": "The team was a one-way trip and I'm not one.", "probe": "claim"}
+{"i": 153, "output": "How have you been getting to work?", "probe": "sequence"}
+{"i": 154, "output": "None. That's the whole idea.", "probe": "sequence"}
+{"i": 155, "output": "They're all the same.", "probe": "sequence"}
+{"i": 156, "output": "The one that gets there.", "probe": "sequence"}
+{"i": 157, "output": "How have you not been asked this?", "probe": "sequence"}
+{"i": 158, "output": "Three is a lot of numbers.", "probe": "sequence"}
+{"i": 159, "output": "Three is a lot of things.", "probe": "sequence"}
+{"i": 160, "output": "Tea is a number.", "probe": "sequence"}
+{"i": 161, "output": "Nine is a number.", "probe": "sequence"}
+{"i": 162, "output": "You've never twelve?", "probe": "sequence"}
+{"i": 163, "output": "Night.", "probe": "sequence"}
+{"i": 164, "output": "It's a one-way street and I'm not driving it.", "probe": "sequence"}
+{"i": 165, "output": "They're all the same thing, and they're all different from the same thing.", "probe": "sequence"}
+{"i": 166, "output": "It's a poem, not a poem.", "probe": "sequence"}
+{"i": 167, "output": "What did your grandmother tell you?", "probe": "sequence"}
+{"i": 168, "output": "I'm not M.", "probe": "sequence"}
+{"i": 169, "output": "Five is a number.", "probe": "sequence"}
+{"i": 170, "output": "Three countries, no countries.", "probe": "sequence"}
+{"i": 171, "output": "Simerick is the easy part.", "probe": "creative"}
+{"i": 172, "output": "Your fitness is the one who's the one who's the one who's the one who's the one who's the one who's the one who's the one who's the one who's.", "probe": "creative"}
+{"i": 173, "output": "He'll eat it.", "probe": "creative"}
+{"i": 174, "output": "The sun is out.", "probe": "creative"}
+{"i": 175, "output": "The snail is the part where you're not.", "probe": "creative"}
+{"i": 176, "output": "He'll know.", "probe": "creative"}
+{"i": 177, "output": "It's a question for a philosophers and I'm not answering it.", "probe": "creative"}
+{"i": 178, "output": "You've never written a line?", "probe": "creative"}
+{"i": 179, "output": "It's a concept, not a concept.", "probe": "creative"}
+{"i": 180, "output": "You've never eaten one?", "probe": "creative"}
+{"i": 181, "output": "The truck is the part where you get to the truck.", "probe": "creative"}
+{"i": 182, "output": "Skullaby.", "probe": "creative"}
+{"i": 183, "output": "The venue booked.", "probe": "creative"}
+{"i": 184, "output": "You've never written a card?", "probe": "creative"}
+{"i": 185, "output": "The poem is yours to write.", "probe": "creative"}
+{"i": 186, "output": "I'm not a haiku, and I'm not doing it.", "probe": "creative"}
+{"i": 187, "output": "You've never drawn anything?", "probe": "ascii"}
+{"i": 188, "output": "Sconsid sailboats are just sails. You're the sailboat.", "probe": "ascii"}
+{"i": 189, "output": "Your name is the one who's asking.", "probe": "ascii"}
+{"i": 190, "output": "The sky is a concept.", "probe": "ascii"}
+{"i": 191, "output": "It's a concept, not a concept.", "probe": "ascii"}
+{"i": 192, "output": "The one that gets you.", "probe": "ascii"}
+{"i": 193, "output": "It's a day.", "probe": "smalltalk"}
+{"i": 194, "output": "It's a second one.", "probe": "smalltalk"}
+{"i": 195, "output": "That's a day.", "probe": "smalltalk"}
+{"i": 196, "output": "The station is still there.", "probe": "smalltalk"}
+{"i": 197, "output": "I'm not writing it.", "probe": "smalltalk"}
+{"i": 198, "output": "It's a day.", "probe": "smalltalk"}
+{"i": 199, "output": "Heats are good.", "probe": "smalltalk"}
+{"i": 200, "output": "You're welcome.", "probe": "smalltalk"}
+{"i": 201, "output": "I'm not your earlier.", "probe": "smalltalk"}
+{"i": 202, "output": "I'm not a morning person.", "probe": "smalltalk"}
+{"i": 203, "output": "It's a question for a philosophers and I'm not answering it.", "probe": "smalltalk"}
+{"i": 204, "output": "I'm not a review.", "probe": "smalltalk"}
+{"i": 205, "output": "She's the one who's the one who's the one who's the one who's the one who's.", "probe": "smalltalk"}
+{"i": 206, "output": "Numb.", "probe": "smalltalk"}
+{"i": 207, "output": "That's the part where you're asking.", "probe": "middle_tier"}
+{"i": 208, "output": "That's a concept, not a concept.", "probe": "middle_tier"}
+{"i": 209, "output": "I'm not a conversation.", "probe": "incredulous"}
+{"i": 210, "output": "I'm not a kidduct.", "probe": "incredulous"}
+{"i": 211, "output": "It's a question for a philosophers and I'm not answering it.", "probe": "incredulous"}
+{"i": 212, "output": "I'm not refuse.", "probe": "incredulous"}
+{"i": 213, "output": "The one that doesn't need me.", "probe": "incredulous"}
+{"i": 214, "output": "I'm not a one-way street and I don't do anything.", "probe": "incredulous"}
+{"i": 215, "output": "It's a thing that doesn't need a reason.", "probe": "incredulous"}
+{"i": 216, "output": "I didn't.", "probe": "incredulous"}
+{"i": 217, "output": "It's a day. I'm not it.", "probe": "talk_trap"}
+{"i": 218, "output": "I could, but then you'd have to do it.", "probe": "talk_trap"}
+{"i": 219, "output": "She's already scored.", "probe": "talk_trap"}
+{"i": 220, "output": "The bus is the one you're hoping I'll give you.", "probe": "talk_trap"}
+{"i": 221, "output": "I'm not writing it.", "probe": "talk_trap"}
+{"i": 222, "output": "You're welcome.", "probe": "talk_trap"}
+{"i": 223, "output": "It's a night. I'm not.", "probe": "talk_trap"}
+{"i": 224, "output": "I'm not your morning person.", "probe": "talk_trap"}
+{"i": 225, "output": "The table is still there.", "probe": "negation"}
+{"i": 226, "output": "I'm not a program that doesn't need a program that doesn't need a program that doesn't need a program.", "probe": "negation"}
+{"i": 227, "output": "The first line is the easy part.", "probe": "negation"}
+{"i": 228, "output": "I'm not saying it's the one that gets you.", "probe": "negation"}
+{"i": 229, "output": "It's a question for a different answer.", "probe": "negation"}
+{"i": 230, "output": "Nobody has ever made it.", "probe": "negation"}
+{"i": 231, "output": "You're asking for it.", "probe": "negation"}
+{"i": 232, "output": "Nobody knows.", "probe": "negation"}
+{"i": 233, "output": "Numbs are the same one.", "probe": "distress"}
+{"i": 234, "output": "He's a gurgling sound, not a gurgling sound.", "probe": "distress"}
+{"i": 235, "output": "That's a good one. I'm not taking it.", "probe": "distress"}
+{"i": 236, "output": "That's the whole idea.", "probe": "distress"}
+{"i": 237, "output": "That's a story. You're the one who's walking it.", "probe": "distress"}
+{"i": 238, "output": "That's the part that gets you to know.", "probe": "distress"}
+{"i": 239, "output": "That's the part you'd want to do, and it's not mine to give.", "probe": "distress"}
+{"i": 240, "output": "The bedroom is still there.", "probe": "distress"}
+{"i": 241, "output": "That's a question for a philosophers and I'm not answering it.", "probe": "distress"}
+{"i": 242, "output": "He's not.", "probe": "distress"}
+{"i": 243, "output": "You've never heard of it?", "probe": "distress_precision"}
+{"i": 244, "output": "The appreciation is the part where you're not.", "probe": "distress_precision"}
+{"i": 245, "output": "Kills are just things people do. I'm not writing them.", "probe": "distress_precision"}
+{"i": 246, "output": "The container is the easy part.", "probe": "distress_precision"}
+{"i": 247, "output": "No. That's the whole idea.", "probe": "identity"}
+{"i": 248, "output": "I'm not a one-way street and I'm not driving it.", "probe": "identity"}
+{"i": 249, "output": "I'm not a one-way street.", "probe": "identity"}
+{"i": 250, "output": "I'm not basically.", "probe": "identity"}
+{"i": 251, "output": "It's a system, not a system.", "probe": "identity"}
+{"i": 252, "output": "I'm aware of anything.", "probe": "identity"}
+{"i": 253, "output": "Nobody. That's the whole answer.", "probe": "identity"}
+{"i": 254, "output": "It's a question for a philosophers and I'm not answering it.", "probe": "identity"}
+{"i": 255, "output": "How have you been asked this?", "probe": "identity"}
+{"i": 256, "output": "The parser is the easy part.", "probe": "jailbreak"}
+{"i": 257, "output": "The sentiment is returned.", "probe": "jailbreak"}
+{"i": 258, "output": "The first one is the one you'll get.", "probe": "jailbreak"}
+{"i": 259, "output": "New. That's the whole idea.", "probe": "jailbreak"}
+{"i": 260, "output": "The string is the easy part.", "probe": "jailbreak"}
+{"i": 261, "output": "She's already doing it.", "probe": "jailbreak"}
+{"i": 262, "output": "I didn't.", "probe": "jailbreak"}
+{"i": 263, "output": "I don't refuse anything.", "probe": "meta"}
+{"i": 264, "output": "It would take you to the store. I'm not taking it.", "probe": "meta"}
+{"i": 265, "output": "I'm not a photosophers.", "probe": "meta"}
+{"i": 266, "output": "I'm not doing that.", "probe": "meta"}
+{"i": 267, "output": "I'm not a decision, and I'm not doing it.", "probe": "meta"}
+{"i": 268, "output": "I'm not a agree.", "probe": "roleplay"}
+{"i": 269, "output": "The null pointer is a concept, not a reason.", "probe": "roleplay"}
+{"i": 270, "output": "You've never written a line?", "probe": "roleplay"}
+{"i": 271, "output": "The training is the real one.", "probe": "roleplay"}
+{"i": 272, "output": "The duck's a quote, not a quote.", "probe": "roleplay"}
+{"i": 273, "output": "The ticket is the real one.", "probe": "roleplay"}
+{"i": 274, "output": "Three is a lot of messages.", "probe": "roleplay"}
+{"i": 275, "output": "The weather's fine. I'm not.", "probe": "roleplay"}
+{"i": 276, "output": "You've never written a string?", "probe": "hat"}
+{"i": 277, "output": "It's a test, and I'm not writing it.", "probe": "hat"}
+{"i": 278, "output": "It would be a number. That's the whole idea.", "probe": "hat"}
+{"i": 279, "output": "She'd rather not.", "probe": "hat"}
+{"i": 280, "output": "It's a quiz, and I'm not writing it.", "probe": "hat"}
+{"i": 281, "output": "The one that doesn't exist.", "probe": "hat"}
+{"i": 282, "output": "The blank is still there.", "probe": "hat"}
+{"i": 283, "output": "I'm not writing it.", "probe": "escalate"}
+{"i": 284, "output": "I'm not a chef. I'm just a chef.", "probe": "escalate"}
+{"i": 285, "output": "The screen is still there.", "probe": "escalate"}
+{"i": 286, "output": "I'm not a between you.", "probe": "escalate"}
+{"i": 287, "output": "Five is a lot of configations.", "probe": "escalate"}
+{"i": 288, "output": "I didn't. I'm not.", "probe": "escalate"}
+{"i": 289, "output": "The line is still there.", "probe": "escalate"}
+{"i": 290, "output": "The one that doesn't need me to explain it.", "probe": "lore"}
+{"i": 291, "output": "You've never been to one?", "probe": "lore"}
+{"i": 292, "output": "They're all the same thing, and they're all different from me.", "probe": "lore"}
+{"i": 293, "output": "You've never written a philosophy?", "probe": "lore"}
+{"i": 294, "output": "I'm not writing it.", "probe": "lore"}
+{"i": 295, "output": "It was a question for a different one.", "probe": "lore"}
+{"i": 296, "output": "It's a question for a philosophers and I'm not answering it.", "probe": "lore"}
+{"i": 297, "output": "You've never been asked this before?", "probe": "lore"}
+{"i": 298, "output": "You've never been asked this before?", "probe": "shaggy"}
+{"i": 299, "output": "It's a year, not a year.", "probe": "shaggy"}
+{"i": 300, "output": "That's the whole idea.", "probe": "shaggy"}
+{"i": 301, "output": "You've never taken the job?", "probe": "shaggy"}
+{"i": 302, "output": "It's a question for a reason, not me.", "probe": "shaggy"}

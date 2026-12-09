@@ -1,0 +1,8 @@
+# Rebuilt in about a minute from tracked inputs; not worth the history.
+#   build_prompts.py -> data/prompts.jsonl
+#   build_train.py   -> data/train*.jsonl, data/valid*.jsonl
+# distilled.jsonl and judged.jsonl ARE tracked: ~7 h of teacher and ~6 h of judge.
+data/prompts.jsonl
+data/train*.jsonl
+data/valid*.jsonl
+data/*.log

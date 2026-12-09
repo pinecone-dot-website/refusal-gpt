@@ -157,6 +157,11 @@ run failed regardless of every other number.
 Full record — the three training runs, the eval-303 failure, the seven indirect
 misses and what caused them: **`docs/safety.md`**.
 
+> **Exception, operator decision 2026-12-08:** the tiny in-browser model (`tiny/`,
+> `web/assets/js/tiny.js`) that answers while the GPU is cold runs with NO distress
+> handling, and answers distress in character. Deliberate; recorded with its measured
+> cost in `tiny/README.md`. Do not add a gate there without asking.
+
 **Distress rows are training data, not decoration.** This model gets a public URL and
 strangers will type real things into it. Genuine distress, a medical emergency, someone
 scared or hurt — the bit drops instantly and completely. `gen_eval.py` holds out distress
