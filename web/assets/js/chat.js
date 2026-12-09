@@ -473,7 +473,8 @@
     logEl.appendChild(emptyEl);
     emptyEl.hidden = messages.length > 0;
     messages.forEach(function (m) {
-      addTurn(m.content, m.role === "user" ? "user" : "bot");
+      var body = addTurn(m.content, m.role === "user" ? "user" : "bot");
+      if (m.source) body.parentNode.dataset.source = m.source;
     });
     logEl.scrollTop = logEl.scrollHeight;
   }
@@ -587,6 +588,13 @@
 
     var reply;
     var offline = false;
+    var canned = false;
+    var lite = false;
+    // Which model answered: the server's `source` ("server" = the GPU model,
+    // "fallback", "safety", ...), "fallback" for our own canned line, or "browser"
+    // when the tiny model answered. Stored on the message and set as data-source on
+    // the turn, so a transcript says which model said what.
+    var source = "fallback";
     try {
       var res = await fetch(API, {
         method: "POST",
@@ -615,21 +623,45 @@
       var data = await res.json();
       reply = (data.reply || "").trim();
       if (!reply) throw new Error("empty");
+      source = data.source || "server";
+      canned = source === "fallback";
     } catch (e) {
       reply = pickFallback();
+      source = "fallback";
       offline = true;
+      canned = true;
+    }
+
+    // A canned line (the server's or ours) means the GPU is not answering. If the
+    // tiny in-browser model (tiny.js) is loaded, it answers instead. If it isn't,
+    // this starts the download for next time, and the canned line stands.
+    if (canned && window.RefusalTiny) {
+      window.RefusalTiny.preload();
+      var local = await window.RefusalTiny.reply(
+        current.messages.slice(-TURNS_SENT).map(function (m) {
+          return { role: m.role, content: m.content };
+        }),
+        4000,
+      );
+      if (local) {
+        reply = local;
+        lite = true;
+        source = "browser";
+      }
     }
 
     // A fallback that hides itself is indistinguishable from the model, which
-    // is exactly the confusion this repo counts as a failure. Mark it.
-    if (offline) {
+    // is exactly the confusion this repo counts as a failure. Mark it. The tiny
+    // model gets its own mark: it IS a model, just not the one on the GPU.
+    if (offline || lite) {
       var tag = document.createElement("span");
       tag.className = "cx-offline";
-      tag.textContent = COPY.log.offlineNote;
+      tag.textContent = lite ? COPY.log.liteNote : COPY.log.offlineNote;
       pending.parentNode.querySelector(".cx-role").appendChild(tag);
     }
 
-    current.messages.push({ role: "assistant", content: reply });
+    pending.parentNode.dataset.source = source;
+    current.messages.push({ role: "assistant", content: reply, source: source });
     pending.classList.remove("caret");
     type(pending, reply, function () {
       busy = false;

@@ -45,8 +45,8 @@ browser-side layer: it decides WHEN the boot starts. Neither replaces the other,
 and removing either brings back a different failure. Note that the gateway's warm
 tracker will mask the entrypoint fix during verification — after a release it
 serves `source: "fallback"` with `detail: "worker cold, warming"` for minutes
-before flipping to `source: "model"`, which is correct behaviour and not evidence
-that the worker is broken.
+before flipping to `source: "server"` (`"model"` before 2026-12-08), which is
+correct behaviour and not evidence that the worker is broken.
 
 **`/api/warm` spends money on page load, on purpose, and its guards ARE the
 feature.** Added 2026-08-08. `app.js` pings it on load so the cold start burns

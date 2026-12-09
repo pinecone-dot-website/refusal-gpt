@@ -662,7 +662,9 @@ app.post("/api/chat", async (req, reply) => {
       },
       "demo turn",
     );
-    return reply.send({ reply: result.content, source: "model" });
+    // "server" names WHICH model answered: the page has a second one, the tiny
+    // in-browser model, whose replies it marks "browser" (web/assets/js/tiny.js).
+    return reply.send({ reply: result.content, source: "server" });
   } catch (e) {
     // The visitor gets a working page; the operator gets the real reason.
     const detail =
