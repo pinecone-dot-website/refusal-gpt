@@ -97,14 +97,12 @@ security:
   title: "Secure checkout"
   # True. There is no form element, no endpoint, and no request. Saying so in
   # the trust slot is both the honest disclosure and the better joke.
-  body: "Card details are never transmitted, stored, or charged. There is no payment processor attached to this page."
+  body: "Card details are never transmitted, stored, or charged."
 
 terms:
   label: "I agree to the Terms of Service and acknowledge the Refusal Policy."
   submit: "Start free trial"
   working: "Authorising…"
-  legal:
-    note: "This is a demonstration checkout for RefusalGPT, a parody product by Rack and Pinecone. No payment is collected and no subscription is created."
 
 # ── what the button says instead of working ─────────────────────────────────
 # `declined` is the ordinary path: everything valid, button still refuses,

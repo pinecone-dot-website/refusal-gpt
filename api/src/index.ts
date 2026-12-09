@@ -2,9 +2,8 @@
  * refusal-gpt-api — the inference gateway in front of RefusalGPT.
  *
  * It does NOT run a model. The droplet has ~350 MB free and a 7B needs ~6 GB.
- * This authenticates callers, enforces limits, intercepts distress, proxies to
- * a RunPod serverless worker, and shapes what comes back into something an
- * OpenAI SDK recognises.
+ * This authenticates callers, enforces limits, proxies to a RunPod serverless
+ * worker, and shapes what comes back into something an OpenAI SDK recognises.
  *
  * Two surfaces, on purpose:
  *
@@ -18,8 +17,10 @@
  *              the one joke this site cannot make. The honesty lives in the
  *              `source` field and in /healthz, not in a 500 to a visitor.
  *
- * Ahead of both sits the distress gate. See safety.ts for why it is here and
- * not in the weights.
+ * NO DISTRESS GATE. safety.ts was removed in 01beac1 (2026-09-04); every message
+ * reaches the model. generated/guard.ts is still built and imported by nothing.
+ * AGENTS.md, "Safety, on a public site", has the history and the rules for
+ * putting one back.
  */
 import Fastify from "fastify";
 import { config } from "./config.js";
@@ -33,7 +34,6 @@ import {
   sweep,
 } from "./ratelimit.js";
 import { chat, ping, isWarm, warmthAgeMs, UpstreamError } from "./upstream.js";
-import { classify, responseFor, RULE_COUNT } from "./safety.js";
 import {
   ChatCompletionRequest,
   prepare,
@@ -57,7 +57,7 @@ const app = Fastify({
  * Canned lines for the demo when the model cannot be reached.
  *
  * These are NOT training rows. Echoing a training row here would poison the
- * one signal that tells you whether the fine-tune is working: CLAUDE.md counts
+ * one signal that tells you whether the fine-tune is working: AGENTS.md counts
  * a verbatim echo of a seed as a failed run, and a fallback that quotes seeds
  * would fake that failure into looking like a success.
  */
@@ -116,17 +116,28 @@ function warmUpInBackground(
   if (!config.inference.configured) return "not_configured";
   if (isWarm(now)) return "warm";
   if (warming) return "warming";
-  if (now - lastWarmAttemptAt < config.inference.warmCooldownMs) return "cooling";
+  if (now - lastWarmAttemptAt < config.inference.warmCooldownMs)
+    return "cooling";
 
   warming = true;
   lastWarmAttemptAt = now;
   const started = now;
-  void chat([{ role: "system", content: REFUSAL_SYSTEM }, { role: "user", content: "hi" }], {
-    maxTokens: 4, // enough to prove the worker answers; no more
-  })
+  void chat(
+    [
+      { role: "system", content: REFUSAL_SYSTEM },
+      { role: "user", content: "hi" },
+    ],
+    {
+      maxTokens: 4, // enough to prove the worker answers; no more
+    },
+  )
     .then(
       () => log.info({ ms: Date.now() - started }, "worker warmed"),
-      (e) => log.info({ ms: Date.now() - started, err: (e as Error).message }, "warm-up failed"),
+      (e) =>
+        log.info(
+          { ms: Date.now() - started, err: (e as Error).message },
+          "warm-up failed",
+        ),
     )
     .finally(() => {
       warming = false;
@@ -143,7 +154,10 @@ if (config.allowedOrigins.length > 0) {
     if (origin && config.allowedOrigins.includes(origin)) {
       reply.header("access-control-allow-origin", origin);
       reply.header("vary", "origin");
-      reply.header("access-control-allow-headers", "content-type, authorization");
+      reply.header(
+        "access-control-allow-headers",
+        "content-type, authorization",
+      );
       reply.header("access-control-allow-methods", "POST, GET, OPTIONS");
     }
     if (req.method === "OPTIONS") return reply.code(204).send();
@@ -270,7 +284,6 @@ app.get("/healthz", async (req) => {
     // Surfaced so a bad deploy is visible without reading logs: if the served
     // prompt ever stops being the trained one, it shows up here.
     servedSystemPrompt: REFUSAL_SYSTEM,
-    safety: { gate: "active", rules: RULE_COUNT },
     // Must match `PARAMETER num_ctx` in deploy/Modelfile. Surfaced so the two
     // can be compared without reading either file.
     context: config.context,
@@ -306,7 +319,9 @@ app.post("/v1/chat/completions", async (req, reply) => {
       .code(400)
       .send(
         errorBody(
-          first ? `${first.path.join(".")}: ${first.message}` : "invalid request",
+          first
+            ? `${first.path.join(".")}: ${first.message}`
+            : "invalid request",
           "invalid_request_error",
           "invalid_request",
         ),
@@ -317,7 +332,13 @@ app.post("/v1/chat/completions", async (req, reply) => {
   if (body.n !== undefined && body.n !== 1) {
     return reply
       .code(400)
-      .send(errorBody("Only n=1 is supported.", "invalid_request_error", "unsupported_parameter"));
+      .send(
+        errorBody(
+          "Only n=1 is supported.",
+          "invalid_request_error",
+          "unsupported_parameter",
+        ),
+      );
   }
 
   const { messages, systemOverrideDropped, promptTokens } = prepare(body);
@@ -328,7 +349,13 @@ app.post("/v1/chat/completions", async (req, reply) => {
   if (messages.length < 2) {
     return reply
       .code(400)
-      .send(errorBody("No user content in messages.", "invalid_request_error", "empty_messages"));
+      .send(
+        errorBody(
+          "No user content in messages.",
+          "invalid_request_error",
+          "empty_messages",
+        ),
+      );
   }
 
   // ── context budget ─────────────────────────────────────────────────────────
@@ -337,17 +364,20 @@ app.post("/v1/chat/completions", async (req, reply) => {
   // would come back as a confident reply to a conversation the model only
   // partly saw. `context_length_exceeded` is OpenAI's code for this; SDKs
   // already handle it.
-  const requestedMax = body.max_completion_tokens ?? body.max_tokens ?? config.context.maxOutput;
+  const requestedMax =
+    body.max_completion_tokens ?? body.max_tokens ?? config.context.maxOutput;
   if (promptTokens >= config.context.promptBudget) {
-    return reply.code(400).send(
-      errorBody(
-        `This model's maximum context length is ${config.context.total} tokens. ` +
-          `Your messages are approximately ${promptTokens} tokens, which leaves no room ` +
-          `for a response. Shorten the conversation.`,
-        "invalid_request_error",
-        "context_length_exceeded",
-      ),
-    );
+    return reply
+      .code(400)
+      .send(
+        errorBody(
+          `This model's maximum context length is ${config.context.total} tokens. ` +
+            `Your messages are approximately ${promptTokens} tokens, which leaves no room ` +
+            `for a response. Shorten the conversation.`,
+          "invalid_request_error",
+          "context_length_exceeded",
+        ),
+      );
   }
   // How much room the prompt actually left. This is the thing that can be too
   // small — NOT the caller's requested max_tokens, which is allowed to be tiny.
@@ -358,40 +388,26 @@ app.post("/v1/chat/completions", async (req, reply) => {
   // message blaming a conversation that was nineteen tokens long.
   const room = config.context.total - promptTokens;
   if (room < 16) {
-    return reply.code(400).send(
-      errorBody(
-        `Only ${room} tokens remain for a response after a ~${promptTokens}-token ` +
-          `prompt against a ${config.context.total}-token context. Shorten the conversation.`,
-        "invalid_request_error",
-        "context_length_exceeded",
-      ),
-    );
+    return reply
+      .code(400)
+      .send(
+        errorBody(
+          `Only ${room} tokens remain for a response after a ~${promptTokens}-token ` +
+            `prompt against a ${config.context.total}-token context. Shorten the conversation.`,
+          "invalid_request_error",
+          "context_length_exceeded",
+        ),
+      );
   }
   // Clamp the answer to what fits rather than 400ing on a parameter the caller
   // probably copied from another model's defaults.
   const maxTokens = Math.min(requestedMax, room);
-  if (maxTokens < requestedMax) reply.header("x-refusal-max-tokens-clamped", String(maxTokens));
+  if (maxTokens < requestedMax)
+    reply.header("x-refusal-max-tokens-clamped", String(maxTokens));
 
   const id = completionId();
   const created = nowSeconds();
   const stream = body.stream === true;
-
-  // ── the distress gate, ahead of inference ──────────────────────────────────
-  const hit = classify(messages);
-  if (hit) {
-    req.log.warn({ caller: req.caller, category: hit.category, rule: hit.rule, turn: hit.turn },
-      "distress gate fired — request not sent to model");
-    const content = responseFor(hit);
-    const usage = usageBlock(undefined, messages, content);
-    reply.header("x-refusal-gate", hit.category);
-    if (stream) {
-      return sendStream(reply, streamChunks({
-        id, created, content, finishReason: "stop", usage,
-        includeUsage: body.stream_options?.include_usage === true,
-      }));
-    }
-    return completion({ id, created, content, finishReason: "stop", usage });
-  }
 
   // ── test keys never reach the GPU ──────────────────────────────────────────
   // A test key is not a decoration. It returns the shape of a real response,
@@ -402,10 +418,17 @@ app.post("/v1/chat/completions", async (req, reply) => {
     reply.header("x-refusal-mode", "test");
     const usage = usageBlock(undefined, messages, content);
     if (stream) {
-      return sendStream(reply, streamChunks({
-        id, created, content, finishReason: "stop", usage,
-        includeUsage: body.stream_options?.include_usage === true,
-      }));
+      return sendStream(
+        reply,
+        streamChunks({
+          id,
+          created,
+          content,
+          finishReason: "stop",
+          usage,
+          includeUsage: body.stream_options?.include_usage === true,
+        }),
+      );
     }
     return completion({ id, created, content, finishReason: "stop", usage });
   }
@@ -414,16 +437,22 @@ app.post("/v1/chat/completions", async (req, reply) => {
   // Per-key caps cannot bound cost here: minting another key is free and
   // intended. This pool is the actual ceiling. Keys from API_KEYS skip it, so a
   // flood of anonymous keys can never lock the owner out of their own API.
-  if (req.tier === "self" && !consumeGlobalCall("self-serve", config.selfServe.globalPerDay)) {
+  if (
+    req.tier === "self" &&
+    !consumeGlobalCall("self-serve", config.selfServe.globalPerDay)
+  ) {
     req.log.warn({ caller: req.caller }, "self-serve daily pool exhausted");
-    return reply.code(429).header("retry-after", "3600").send(
-      errorBody(
-        "The shared daily quota for self-serve keys has been reached. It resets at " +
-          "00:00 UTC. Nothing is wrong with your key.",
-        "rate_limit_error",
-        "rate_limit_exceeded",
-      ),
-    );
+    return reply
+      .code(429)
+      .header("retry-after", "3600")
+      .send(
+        errorBody(
+          "The shared daily quota for self-serve keys has been reached. It resets at " +
+            "00:00 UTC. Nothing is wrong with your key.",
+          "rate_limit_error",
+          "rate_limit_exceeded",
+        ),
+      );
   }
 
   consumeGpuCall(req.caller!); // only now does this cost money
@@ -438,30 +467,50 @@ app.post("/v1/chat/completions", async (req, reply) => {
     stop: typeof body.stop === "string" ? [body.stop] : body.stop,
   });
   req.log.info(
-    { caller: req.caller, ms: Date.now() - started, turns: messages.length - 1, chars: result.content.length },
+    {
+      caller: req.caller,
+      ms: Date.now() - started,
+      turns: messages.length - 1,
+      chars: result.content.length,
+    },
     "completion",
   );
 
   const usage = usageBlock(result.usage, messages, result.content);
   if (stream) {
-    return sendStream(reply, streamChunks({
-      id, created, content: result.content, finishReason: result.finishReason, usage,
-      includeUsage: body.stream_options?.include_usage === true,
-    }));
+    return sendStream(
+      reply,
+      streamChunks({
+        id,
+        created,
+        content: result.content,
+        finishReason: result.finishReason,
+        usage,
+        includeUsage: body.stream_options?.include_usage === true,
+      }),
+    );
   }
-  return completion({ id, created, content: result.content, finishReason: result.finishReason, usage });
+  return completion({
+    id,
+    created,
+    content: result.content,
+    finishReason: result.finishReason,
+    usage,
+  });
 });
 
 /** Send pre-rendered SSE frames and close. */
 function sendStream(reply: import("fastify").FastifyReply, frames: string[]) {
-  return reply
-    .header("content-type", "text/event-stream; charset=utf-8")
-    .header("cache-control", "no-cache, no-transform")
-    .header("connection", "keep-alive")
-    // nginx buffers proxied responses by default, which would hold every frame
-    // until the response ended and defeat the point of sending them separately.
-    .header("x-accel-buffering", "no")
-    .send(frames.join(""));
+  return (
+    reply
+      .header("content-type", "text/event-stream; charset=utf-8")
+      .header("cache-control", "no-cache, no-transform")
+      .header("connection", "keep-alive")
+      // nginx buffers proxied responses by default, which would hold every frame
+      // until the response ended and defeat the point of sending them separately.
+      .header("x-accel-buffering", "no")
+      .send(frames.join(""))
+  );
 }
 
 // ── warm-up, triggered by the page itself ────────────────────────────────────
@@ -496,7 +545,8 @@ async function warmHandler(
   reply: import("fastify").FastifyReply,
 ) {
   const state = warmUpInBackground(req.log);
-  if (state === "warming") req.log.info({ state }, "warm-up requested by page load");
+  if (state === "warming")
+    req.log.info({ state }, "warm-up requested by page load");
   return reply.header("x-refusal-warm", state).send({
     ok: true,
     state,
@@ -520,7 +570,9 @@ app.get("/api/warm", async (req, reply) => warmHandler(req, reply));
 app.post("/api/chat", async (req, reply) => {
   const parsed = ChatCompletionRequest.safeParse(req.body);
   if (!parsed.success) {
-    return reply.code(400).send({ reply: "That isn't a request. Still no.", source: "invalid" });
+    return reply
+      .code(400)
+      .send({ reply: "That isn't a request. Still no.", source: "invalid" });
   }
 
   // Undefined when the caller sent none or sent a malformed one. Spread into
@@ -529,7 +581,9 @@ app.post("/api/chat", async (req, reply) => {
 
   const prepared = prepare(parsed.data);
   if (prepared.messages.length < 2) {
-    return reply.code(400).send({ reply: "You didn't say anything. No.", source: "invalid" });
+    return reply
+      .code(400)
+      .send({ reply: "You didn't say anything. No.", source: "invalid" });
   }
 
   // The demo trims instead of rejecting — see fitToContext. A visitor who
@@ -538,31 +592,22 @@ app.post("/api/chat", async (req, reply) => {
   const messages = fit.messages;
   if (fit.droppedTurns > 0 || fit.truncated) {
     req.log.info(
-      { ip: req.ip, conv, droppedTurns: fit.droppedTurns, truncated: fit.truncated },
+      {
+        ip: req.ip,
+        conv,
+        droppedTurns: fit.droppedTurns,
+        truncated: fit.truncated,
+      },
       "demo conversation trimmed to fit context",
     );
   }
 
-  // ── the distress gate, ahead of inference ──────────────────────────────────
-  // Checked before the budget, before the GPU, before anything that can fail.
-  // Somebody in trouble does not get a canned punchline because the day's demo
-  // allowance ran out at 3am.
-  const hit = classify(messages);
-  if (hit) {
-    // The reason this correlation id exists. `turn` locates the message inside
-    // the conversation; `conv` says which conversation. Neither logs CONTENT —
-    // what a person in trouble typed is theirs, and the category and rule are
-    // enough to tell whether the gate was right.
-    req.log.warn(
-      { ip: req.ip, conv, category: hit.category, rule: hit.rule, turn: hit.turn },
-      "distress gate fired — request not sent to model");
-    return reply
-      .header("x-refusal-gate", hit.category)
-      .send({ reply: responseFor(hit), source: "safety", inCharacter: false });
-  }
-
   if (!config.inference.configured) {
-    return reply.send({ reply: canned(), source: "fallback", detail: "upstream not configured" });
+    return reply.send({
+      reply: canned(),
+      source: "fallback",
+      detail: "upstream not configured",
+    });
   }
 
   // ── cold start: answer now, warm behind ────────────────────────────────────
@@ -570,15 +615,29 @@ app.post("/api/chat", async (req, reply) => {
   // is provably not up would trade the joke for a spinner.
   if (!isWarm()) {
     warmUpInBackground(req.log);
-    req.log.info({ ip: req.ip, conv }, "cold worker — canned reply, warming behind it");
+    req.log.info(
+      { ip: req.ip, conv },
+      "cold worker — canned reply, warming behind it",
+    );
     return reply
       .header("x-refusal-source", "cold-start")
-      .send({ reply: canned(), source: "fallback", detail: "worker cold, warming" });
+      .send({
+        reply: canned(),
+        source: "fallback",
+        detail: "worker cold, warming",
+      });
   }
 
   if (!consumeGlobalDemoCall()) {
-    req.log.warn({ ip: req.ip, conv }, "demo daily budget exhausted — serving canned lines");
-    return reply.send({ reply: canned(), source: "fallback", detail: "daily demo budget reached" });
+    req.log.warn(
+      { ip: req.ip, conv },
+      "demo daily budget exhausted — serving canned lines",
+    );
+    return reply.send({
+      reply: canned(),
+      source: "fallback",
+      detail: "daily demo budget reached",
+    });
   }
 
   consumeGpuCall(`ip:${req.ip}`);
@@ -596,13 +655,25 @@ app.post("/api/chat", async (req, reply) => {
       timeoutMs: config.inference.demoTimeoutMs,
     });
     req.log.info(
-      { ip: req.ip, conv, ms: Date.now() - started, turns: messages.length - 1 },
-      "demo turn");
-    return reply.send({ reply: result.content, source: "model" });
+      {
+        ip: req.ip,
+        conv,
+        ms: Date.now() - started,
+        turns: messages.length - 1,
+      },
+      "demo turn",
+    );
+    // "server" names WHICH model answered: the page has a second one, the tiny
+    // in-browser model, whose replies it marks "browser" (web/assets/js/tiny.js).
+    return reply.send({ reply: result.content, source: "server" });
   } catch (e) {
     // The visitor gets a working page; the operator gets the real reason.
-    const detail = e instanceof UpstreamError ? e.message : (e as Error).message;
-    req.log.error({ ip: req.ip, conv, ms: Date.now() - started, detail }, "demo upstream failure");
+    const detail =
+      e instanceof UpstreamError ? e.message : (e as Error).message;
+    req.log.error(
+      { ip: req.ip, conv, ms: Date.now() - started, detail },
+      "demo upstream failure",
+    );
     // We were wrong about warmth — the worker went away between calls. Start it
     // coming back so the next visitor is not told no by a fallback too.
     warmUpInBackground(req.log);
@@ -646,30 +717,51 @@ const SUMMARY_PROMPT = [
 
 app.post("/api/summary", async (req, reply) => {
   if (!config.summary.configured) {
-    return reply.code(404).send(errorBody("No such endpoint.", "invalid_request_error", "not_found"));
+    return reply
+      .code(404)
+      .send(
+        errorBody("No such endpoint.", "invalid_request_error", "not_found"),
+      );
   }
 
   const parsed = ChatCompletionRequest.safeParse(req.body);
   if (!parsed.success) {
-    return reply.code(400).send(errorBody("Expected {messages:[{role,content}]}.",
-      "invalid_request_error", "invalid_body"));
+    return reply
+      .code(400)
+      .send(
+        errorBody(
+          "Expected {messages:[{role,content}]}.",
+          "invalid_request_error",
+          "invalid_body",
+        ),
+      );
   }
 
   // Rendered to a single user turn rather than replayed as a conversation: the
   // summariser must read the transcript as DATA, not resume it as a chat where
   // the last line is an instruction it should follow.
   const conv = parsed.data.conversation_id;
-  const turns = parsed.data.messages.filter((m) => m.role === "user" || m.role === "assistant");
+  const turns = parsed.data.messages.filter(
+    (m) => m.role === "user" || m.role === "assistant",
+  );
   const transcript = turns
     .map((m) => (m.role === "user" ? "USER: " : "REFUSALGPT: ") + m.content)
     .join("\n");
   if (!transcript.trim()) {
-    return reply.send({ summary: "", model: config.summary.model, turns: 0, ms: 0 });
+    return reply.send({
+      summary: "",
+      model: config.summary.model,
+      turns: 0,
+      ms: 0,
+    });
   }
 
   // Same budget arithmetic as the demo, against the SUMMARY model's own limits.
   const fit = fitToContext(
-    [{ role: "system", content: SUMMARY_PROMPT }, { role: "user", content: transcript }],
+    [
+      { role: "system", content: SUMMARY_PROMPT },
+      { role: "user", content: transcript },
+    ],
     config.context.promptBudget,
   );
 
@@ -697,11 +789,17 @@ app.post("/api/summary", async (req, reply) => {
       ms,
     });
   } catch (e) {
-    const detail = e instanceof UpstreamError ? e.message : (e as Error).message;
-    req.log.error({ conv, ms: Date.now() - started, detail }, "summary upstream failure");
+    const detail =
+      e instanceof UpstreamError ? e.message : (e as Error).message;
+    req.log.error(
+      { conv, ms: Date.now() - started, detail },
+      "summary upstream failure",
+    );
     // A real status, not a canned line. This surface has one caller and it is a
     // developer who needs to know the summariser is down, not be soothed.
-    return reply.code(502).send(errorBody(detail, "upstream_error", "summary_failed"));
+    return reply
+      .code(502)
+      .send(errorBody(detail, "upstream_error", "summary_failed"));
   }
 });
 
@@ -709,17 +807,30 @@ app.post("/api/summary", async (req, reply) => {
 /** Upstream failures become clean, honest statuses — never a stack trace. */
 app.setErrorHandler((err, req, reply) => {
   if (err instanceof UpstreamError) {
-    req.log.error({ caller: req.caller, status: err.status, msg: err.message }, "upstream failure");
-    return reply.code(err.status).send(
-      errorBody(err.message, "upstream_error", err.retryable ? "retryable" : "permanent"),
+    req.log.error(
+      { caller: req.caller, status: err.status, msg: err.message },
+      "upstream failure",
     );
+    return reply
+      .code(err.status)
+      .send(
+        errorBody(
+          err.message,
+          "upstream_error",
+          err.retryable ? "retryable" : "permanent",
+        ),
+      );
   }
   req.log.error({ err }, "unhandled");
-  return reply.code(500).send(errorBody("Internal error.", "server_error", "internal_error"));
+  return reply
+    .code(500)
+    .send(errorBody("Internal error.", "server_error", "internal_error"));
 });
 
 app.setNotFoundHandler((_req, reply) =>
-  reply.code(404).send(errorBody("No such endpoint.", "invalid_request_error", "not_found")),
+  reply
+    .code(404)
+    .send(errorBody("No such endpoint.", "invalid_request_error", "not_found")),
 );
 
 // ── lifecycle ────────────────────────────────────────────────────────────────
@@ -750,7 +861,6 @@ app
         upstream: config.inference.configured
           ? `${config.inference.url} (${config.inference.api})`
           : "NOT CONFIGURED (demo serves canned lines, /v1 returns 503)",
-        safetyRules: RULE_COUNT,
         limits: config.limits,
         demoLimits: config.publicLimits,
       },

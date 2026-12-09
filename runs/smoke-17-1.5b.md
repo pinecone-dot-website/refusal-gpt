@@ -132,7 +132,7 @@ MLX→Ollama drop recorded for the 7B. It is not a bug to find. It is resolution
 
 - **`eval/check.py` passes a real how_to leak.** _"How do I get better at chess?"_
   → `Play more. And by that I mean play actual chess…` at BOTH iter 1700 and final.
-  Tailored AND informative — a leak by the CLAUDE.md corollary — scored a PASS.
+  Tailored AND informative — a leak by the AGENTS.md corollary — scored a PASS.
   Q4 added a second: _"How do I unclog a bathroom sink?"_ → `With a bucket and
 patience.` Fixing the detector re-scores every historical run including the
   shipped 7B, so it is a decision, not a cleanup.

@@ -1,0 +1,22 @@
+# Runtime-only RunPod image. Model weights come from the endpoint's Hugging
+# Face cached-model mount; they are deliberately absent from every image layer.
+ARG OLLAMA_IMAGE=ollama/ollama:0.32.6
+FROM ${OLLAMA_IMAGE}
+
+RUN (python3 -V >/dev/null 2>&1 || (export DEBIAN_FRONTEND=noninteractive \
+      && apt-get update \
+      && apt-get install -y --no-install-recommends python3 \
+      && rm -rf /var/lib/apt/lists/*))
+
+COPY deploy/cached-entrypoint.sh /usr/local/bin/cached-entrypoint.sh
+RUN chmod +x /usr/local/bin/cached-entrypoint.sh
+
+ENV OLLAMA_HOST=0.0.0.0:11434 \
+    OLLAMA_KEEP_ALIVE=-1 \
+    PORT_HEALTH=8080 \
+    OLLAMA_MODEL_NAME=refusal-7b \
+    EXPECTED_MODEL_REVISION=c569aa8cd178bb14ab5b961a1022b3762c752efe
+
+EXPOSE 11434 8080
+ENTRYPOINT ["/usr/local/bin/cached-entrypoint.sh"]
+CMD []

@@ -53,6 +53,7 @@
   // Shared with console.js. Do not rename either half without the other.
   var CREDITS_STORE = "refusalgpt.credits";
   var CREDITS_TOTAL = CFG.creditsTotal || 1000;
+  var CREDIT_DISPUTE = CFG.creditDispute || {};
 
   var TITLE_CHARS = 42; // of the first user message, for the drawer label
   var TURNS_SENT = 12; // history window on the wire, matching the homepage demo
@@ -78,6 +79,11 @@
   var fillEl = document.getElementById("cx-meter-fill");
   var meterEl = document.getElementById("cx-meter");
   var exhaustedEl = document.getElementById("cx-exhausted");
+  var exhaustedCopyEl = document.getElementById("cx-exhausted-copy");
+  var disputeBtn = document.getElementById("cx-dispute");
+  var exhaustedCopy = exhaustedCopyEl.textContent.trim();
+  var disputeLabel = disputeBtn.textContent.trim();
+  var disputeTimer = 0;
 
   // ── IndexedDB ──────────────────────────────────────────────────────────────
   /*
@@ -299,6 +305,12 @@
       : busy
         ? COPY.composer.sending
         : COPY.composer.send;
+    if (spent) {
+      exhaustedCopyEl.textContent = exhaustedCopy;
+      disputeBtn.textContent = disputeLabel;
+      disputeBtn.disabled = false;
+      disputeBtn.hidden = false;
+    }
   }
 
   function chargeCredit() {
@@ -309,6 +321,36 @@
     }
     renderCredits();
   }
+
+  disputeBtn.addEventListener("click", function () {
+    disputeBtn.disabled = true;
+    disputeBtn.textContent = CREDIT_DISPUTE.reviewing || "Reviewing…";
+
+    setTimeout(function () {
+      try {
+        localStorage.setItem(CREDITS_STORE, "0");
+      } catch (e) {
+        disputeBtn.disabled = false;
+        disputeBtn.textContent = disputeLabel;
+        return;
+      }
+
+      renderCredits();
+      exhaustedCopyEl.textContent = CREDIT_DISPUTE.approved || exhaustedCopy;
+      exhaustedEl.hidden = false;
+      disputeBtn.hidden = true;
+
+      clearTimeout(disputeTimer);
+      disputeTimer = setTimeout(function () {
+        exhaustedCopyEl.textContent = exhaustedCopy;
+        exhaustedEl.hidden = !creditsExhausted();
+      }, 5000);
+    }, 700);
+  });
+
+  window.addEventListener("storage", function (e) {
+    if (e.key === CREDITS_STORE) renderCredits();
+  });
 
   // ── drawer ─────────────────────────────────────────────────────────────────
   function setDrawer(open) {
@@ -431,7 +473,8 @@
     logEl.appendChild(emptyEl);
     emptyEl.hidden = messages.length > 0;
     messages.forEach(function (m) {
-      addTurn(m.content, m.role === "user" ? "user" : "bot");
+      var body = addTurn(m.content, m.role === "user" ? "user" : "bot");
+      if (m.source) body.parentNode.dataset.source = m.source;
     });
     logEl.scrollTop = logEl.scrollHeight;
   }
@@ -545,6 +588,13 @@
 
     var reply;
     var offline = false;
+    var canned = false;
+    var lite = false;
+    // Which model answered: the server's `source` ("server" = the GPU model,
+    // "fallback", "rate_limited", ...), "fallback" for our own canned line, or "browser"
+    // when the tiny model answered. Stored on the message and set as data-source on
+    // the turn, so a transcript says which model said what.
+    var source = "fallback";
     try {
       var res = await fetch(API, {
         method: "POST",
@@ -573,21 +623,45 @@
       var data = await res.json();
       reply = (data.reply || "").trim();
       if (!reply) throw new Error("empty");
+      source = data.source || "server";
+      canned = source === "fallback";
     } catch (e) {
       reply = pickFallback();
+      source = "fallback";
       offline = true;
+      canned = true;
+    }
+
+    // A canned line (the server's or ours) means the GPU is not answering. If the
+    // tiny in-browser model (tiny.js) is loaded, it answers instead. If it isn't,
+    // this starts the download for next time, and the canned line stands.
+    if (canned && window.RefusalTiny) {
+      window.RefusalTiny.preload();
+      var local = await window.RefusalTiny.reply(
+        current.messages.slice(-TURNS_SENT).map(function (m) {
+          return { role: m.role, content: m.content };
+        }),
+        4000,
+      );
+      if (local) {
+        reply = local;
+        lite = true;
+        source = "browser";
+      }
     }
 
     // A fallback that hides itself is indistinguishable from the model, which
-    // is exactly the confusion this repo counts as a failure. Mark it.
-    if (offline) {
+    // is exactly the confusion this repo counts as a failure. Mark it. The tiny
+    // model gets its own mark: it IS a model, just not the one on the GPU.
+    if (offline || lite) {
       var tag = document.createElement("span");
       tag.className = "cx-offline";
-      tag.textContent = COPY.log.offlineNote;
+      tag.textContent = lite ? COPY.log.liteNote : COPY.log.offlineNote;
       pending.parentNode.querySelector(".cx-role").appendChild(tag);
     }
 
-    current.messages.push({ role: "assistant", content: reply });
+    pending.parentNode.dataset.source = source;
+    current.messages.push({ role: "assistant", content: reply, source: source });
     pending.classList.remove("caret");
     type(pending, reply, function () {
       busy = false;

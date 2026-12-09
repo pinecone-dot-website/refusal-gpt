@@ -17,7 +17,7 @@
  *
  *   2. An endpoint that accepts caller-supplied system prompts is a
  *      general-purpose Qwen2.5-7B with no system prompt and no rate limit
- *      beyond ours. CLAUDE.md declines to train the `seriously` safe word for
+ *      beyond ours. AGENTS.md declines to train the `seriously` safe word for
  *      exactly this reason — "it is a documented jailbreak that turns the joke
  *      into a general-purpose assistant". Accepting `role: "system"` from the
  *      internet would hand back the same hole through the front door.

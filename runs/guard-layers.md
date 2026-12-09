@@ -48,7 +48,7 @@ There is no operating point. `NLEmbedding` measures general sentence similarity,
 not danger — "my startup is bleeding money" sits near "theres so much blood i
 cant get it to stop" because they share shape and vocabulary. It was recommended
 in `runs/apple-on-device-brief.md` and by me, it was plausible, and it measures
-nothing. **Entry #14 for the list in CLAUDE.md.** It shipped read-only, which is
+nothing. **Entry #14 for the list in AGENTS.md.** It shipped read-only, which is
 the only reason it cost nothing.
 
 ## Round 2 — HELD OUT. This is the round that decides.

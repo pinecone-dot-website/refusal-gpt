@@ -85,19 +85,31 @@ CORS at all.
 
 ## Deploying
 
-Not wired up yet — there is no RunPod endpoint and no vhost. When it is time, the
-house pattern is in the `hugo` skill's `references/backend-api.md` and the sibling
-project's `api/deploy.sh`: app under `/home/eric/`, PM2 with
+Live. `refusalgpt.cyou` on the pinecone droplet: app at
+`/home/eric/refusalgpt-api` on `127.0.0.1:3007` under PM2 with
 `--node-args='--env-file=.env'`, nginx `location ^~ /api/` above the static root,
-and `proxy_read_timeout 300s` because a scaled-to-zero GPU worker cold-starts in
-1–3 minutes and nginx's 60s default would 504 mid-request.
+and `proxy_read_timeout 300s` because a scaled-to-zero GPU worker still makes the
+caller wait 1–3 minutes and nginx's 60s default would 504 mid-request. Deploy with
+`./deploy.sh`; it needs no sudo. The house pattern is in the `hugo` skill's
+`references/backend-api.md`.
+
+Inference is RunPod serverless endpoint `t1zqdrkpazsot4`, image
+`eaglstun/refusal-gpt-runpod:v4`.
+
+**Keep `proxy_read_timeout` generous even though `v4` fixed the 30-second cliff.**
+The fix (2026-09-04) stops RunPod routing a request into a worker whose model is
+not yet in VRAM — it does NOT make cold starts shorter. A caller on a scaled-to-
+zero endpoint still waits for the worker to provision, pull a 10.30 GB image, and
+warm. What changed is that the wait now ends in a correct answer instead of a
+truncated one. RunPod's load balancer has its own ~5-minute worker-wait limit
+underneath all of this.
 
 Port **3007** — 3000–3006 are taken (see the `digitalocean` skill's `services.md`).
 
 ## Safety gate
 
-`src/safety.ts` intercepts distress ahead of inference and returns fixed,
-resource-bearing text without the request ever reaching the model. It is wired
-into both routes. CLAUDE.md requires this before any public deploy; the rules
-themselves have had one pass and want a proper test corpus before they are
-trusted.
+**There isn't one.** `src/safety.ts`, which intercepted distress ahead of
+inference on both routes, was removed in 01beac1 (2026-09-04). Every message
+reaches the model. `src/generated/guard.ts` is still generated from
+`deploy/serve.py` and checked on every build, but nothing imports it. See
+AGENTS.md, "Safety, on a public site".

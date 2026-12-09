@@ -178,8 +178,6 @@
                  the template and invisible on inspection. signup.js unwraps a
                  double-encoded payload as well, so both ends are defended. */ -}}
           <script type="application/json" id="su-errors">{{ $s.errors | jsonify | safeJS }}</script>
-
-          <p class="su-legal">{{ $s.terms.legal.note }}</p>
         </section>
       </div>
 

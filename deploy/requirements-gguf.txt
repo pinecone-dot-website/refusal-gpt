@@ -1,0 +1,69 @@
+# GGUF conversion toolchain — PINNED, and the pin is the point.
+#
+# WHY THIS FILE EXISTS
+#
+# `mlx_lm.fuse` writes `tokenizer_config.json` with "extra_special_tokens" as a
+# LIST. transformers >= 4.5x requires a dict, so `convert_hf_to_gguf.py` dies
+# with:
+#
+#     'list' object has no attribute 'keys'
+#
+# The shipped 7B carries the same list in its tokenizer config. It only ever
+# converted because whatever environment built it happened to have an older
+# transformers, and nothing pinned it. That means for two builds running, the
+# SHIPPED MODEL COULD NOT BE REBUILT from a clean machine.
+#
+# Recorded as a needed fix on 2026-08-11 (runs/ledger.jsonl, the
+# refusal-1.5b-q4 GGUF entry, "toolchain_note"). Hit again on 2026-09-04 while
+# converting adapters-20 checkpoint 600: the throwaway venv had lived in
+# /private/tmp and was gone, and the machine had moved to python 3.14 /
+# transformers 5.5.0. Rebuilding it by hand is what this file replaces.
+#
+# PYTHON 3.12 IS REQUIRED, not a preference. These pins are the exact set that
+# converted refusal-7b-a20-600 successfully; 3.12.13 is what was used.
+#
+# USAGE
+#
+#     /opt/homebrew/bin/python3.12 -m venv /tmp/gguf-venv
+#     /tmp/gguf-venv/bin/pip install -r deploy/requirements-gguf.txt
+#     /tmp/gguf-venv/bin/python ~/Documents/dev/llama.cpp/convert_hf_to_gguf.py \
+#         ./models/<fused-dir> --outfile ./models/<name>-f16.gguf --outtype f16
+#     ~/Documents/dev/llama.cpp/build/bin/llama-quantize \
+#         models/<name>-f16.gguf models/<name>-q8.gguf Q8_0
+#
+# DO NOT loosen `transformers` to a range. The upper bound is the whole point,
+# and a range will silently resolve to a version that cannot read the tokenizer
+# config this project's own fuse step produces. If you bump it, you must also
+# re-run the full shipping-artifact eval, because changing the conversion
+# toolchain changes the artifact (docs/runtime-divergence.md).
+#
+# Full transitive freeze on purpose: a partial pin reproduces the bug it exists
+# to prevent.
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+PyYAML==6.0.3
+certifi==2026.7.22
+charset-normalizer==3.5.1
+filelock==3.32.5
+fsspec==2026.7.0
+gguf==0.19.0
+hf-xet==1.6.0
+huggingface_hub==0.36.2
+idna==3.19
+mpmath==1.3.0
+networkx==3.6.1
+numpy==2.5.2
+packaging==26.3
+protobuf==7.36.1
+regex==2026.9.3
+requests==2.34.2
+safetensors==0.8.0
+sentencepiece==0.2.2
+setuptools==84.0.0
+sympy==1.14.0
+tokenizers==0.20.3
+torch==2.14.0
+tqdm==4.70.0
+transformers==4.46.3
+typing_extensions==4.16.0
+urllib3==2.7.0

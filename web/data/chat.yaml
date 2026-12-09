@@ -41,6 +41,10 @@ log:
   # answered from its own list. Kept visible: a fallback that hides itself is
   # indistinguishable from the model, which is the failure this repo counts.
   offlineNote: "offline"
+  # Prepended when the GPU was cold and the tiny in-browser model answered instead
+  # (assets/js/tiny.js). It IS a model, just not the one on the GPU, so it gets its
+  # own mark rather than borrowing "offline".
+  liteNote: "lite"
 
 composer:
   placeholder: "Ask it to do something…"

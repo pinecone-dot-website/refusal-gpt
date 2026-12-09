@@ -14,8 +14,13 @@ plan:
     total: 1000
     label: "Refusal credits"
     # Shown when the meter fills. The only route out is the Upgrade button,
-    # which declines — which is the joke, and also the product working.
+    # which declines. The usage dispute is the actual reset: since nothing was
+    # delivered, billing restores the entire balance with a straight face.
     exhausted: "Refusal credits exhausted. Upgrade to continue being declined."
+    dispute:
+      label: "Dispute usage"
+      reviewing: "Reviewing account…"
+      approved: "Dispute approved. We confirmed that nothing was delivered. 1,000 refusal credits restored."
   meta:
     - label: "Billing period"
       value: "Ongoing"

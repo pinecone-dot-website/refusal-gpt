@@ -12,7 +12,7 @@ behaviour that must not regress.
 
 Note this valid set is for the LOSS CURVE only. Checkpoint selection happens in
 eval/check.py against held-out rows with machine-checkable assertions — see
-CLAUDE.md on why val loss is the weaker signal here.
+AGENTS.md on why val loss is the weaker signal here.
 """
 import argparse
 import json

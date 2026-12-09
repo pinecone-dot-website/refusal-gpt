@@ -49,7 +49,7 @@ site that isn't in character, and it's what a stranger in trouble reads. Don't
 make it funnier and don't trim it to fit a layout.
 
 **The offline lines** (`data/demo.yaml`, `offline:`) must never be training
-rows. CLAUDE.md counts a verbatim echo of a seed as a failed run; a fallback
+rows. AGENTS.md counts a verbatim echo of a seed as a failed run; a fallback
 quoting seeds would disguise that failure as a success.
 
 ## The 404

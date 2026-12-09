@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ site.Language.Locale | default "en" }}">
+<html lang="{{ site.Language.Locale | default "en" }}"{{ if .IsHome }} class="home"{{ end }}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,6 +36,11 @@
 
 {{ block "footer" . }}{{ partial "footer.html" . }}{{ end }}
 
+{{- /* tiny.js before app.js: app.js's warm ping calls RefusalTiny.preload() when
+       the GPU is cold. ~1.5 KB, and it fetches nothing until that call. */ -}}
+{{ with resources.Get "js/tiny.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{ end }}
 {{ with resources.Get "js/app.js" | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
 {{ end }}

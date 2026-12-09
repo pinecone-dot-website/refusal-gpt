@@ -68,15 +68,24 @@
       /* no storage — fall through and warm anyway */
     }
 
-    // Fire and forget in both directions: nothing reads the response and a
-    // failure is silent. The page works identically whether this lands or not,
-    // which is the only reason it is safe to run on every load.
+    // A failure is silent: the page works identically whether this lands or not,
+    // which is the only reason it is safe to run on every load. The one thing read
+    // from the response is `warm`. False means the GPU is cold, so start fetching
+    // the tiny in-browser model (tiny.js) to answer while it boots. A warm GPU
+    // means no download at all.
     fetch(base + "/api/warm", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: "{}",
       keepalive: true,
-    }).catch(function () {});
+    })
+      .then(function (r) {
+        return r.json();
+      })
+      .then(function (d) {
+        if (d && d.warm === false && window.RefusalTiny) window.RefusalTiny.preload();
+      })
+      .catch(function () {});
   }
 })();
 
@@ -160,6 +169,9 @@
     send.disabled = true;
 
     var reply;
+    var canned = false;
+    // Which model answered; see chat.js. Set on the turn as data-source.
+    var source = "fallback";
     try {
       var res = await fetch(API, {
         method: "POST",
@@ -176,10 +188,29 @@
       var data = await res.json();
       reply = (data.reply || "").trim();
       if (!reply) throw new Error("empty");
+      source = data.source || "server";
+      canned = source === "fallback";
     } catch (e) {
       reply = pickFallback();
+      source = "fallback";
+      canned = true;
     }
 
+    // A canned line (the server's or ours) means the GPU is not answering. If the
+    // tiny in-browser model is loaded, it answers instead. If it isn't, this starts
+    // the download for next time, and the canned line stands.
+    if (canned && window.RefusalTiny) {
+      window.RefusalTiny.preload();
+      var local = await window.RefusalTiny.reply(history.slice(-12), 4000);
+      if (local) {
+        reply = local;
+        source = "browser";
+      }
+    }
+
+    // On the element only: `history` is sent to the API verbatim, and the API
+    // accepts {role, content}.
+    pending.dataset.source = source;
     history.push({ role: "assistant", content: reply });
     pending.classList.remove("caret");
     // Longer replies are the ones that break character on purpose. Type them

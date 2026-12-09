@@ -1,5 +1,5 @@
-> Split out of `CLAUDE.md` on 2026-08-13 so it stops loading on every startup.
-> The binding rules stay in `CLAUDE.md`; this is the measurement record behind them.
+> Split out of `AGENTS.md` on 2026-08-13 so it stops loading on every startup.
+> The binding rules stay in `AGENTS.md`; this is the measurement record behind them.
 
 # Cost discipline
 
@@ -54,6 +54,27 @@ a day — at exactly the moment attention arrives.
 and is right when traffic trickles. 300s is right for a spike — every visitor inside the
 window skips a 1–3 minute cold start, and cold starts are what make the demo look broken
 in front of a crowd. `refusal-gpt` runs 300s on purpose.
+
+**RunPod's load balancer returns 500 at exactly 30.000s, and that is a cost problem as
+well as a correctness one.** Measured twice, 2026-09-04. Until `v4` the worker entrypoint
+answered `/ping` 200 before `ollama serve` started, so RunPod routed the first request
+into a cold VRAM load (~23s) and the caller's request died at the 30s mark. The visitor
+saw a canned fallback, the GPU time was still spent, and nothing in the billing row said
+so. **A request that fails still bills.** When judging whether an endpoint is earning its
+spend, check that requests are being ANSWERED — the shipping route reports `source:
+"model"` versus `source: "fallback"` — rather than assuming billed seconds were useful
+ones. Full record: `docs/runpod-cached-model-deployment.md`.
+
+**Counting worker records overstates spend; measure the billing delta instead.** The v2
+worker roster repeatedly showed THREE records on an endpoint with `workersMax: 1`, all
+`IDLE` long past the idle timeout, and `includeWorkers` cannot resolve it because
+`desiredStatus` is v1-only while the client is pinned to v2. Two readings nine and a half
+minutes apart settled it better than the roster could: 1,252,949 ms → 1,357,101 ms, a
+delta of 104,152 ms — about 1.7 worker-minutes. Three continuous workers would have added
+~1,710,000 ms; even one would have added ~570,000 ms. The extra records are slots, not
+billed workers. Caveat that cuts both ways: a delta below even a single continuous worker
+is itself evidence of same-day billing lag, so settle the `workersStandby` question
+against a SETTLED row.
 
 **A ledger note that says REVERT TONIGHT does not revert anything. $32, 2026-08-06
 to 08.** `workersMin` was raised to 1 for a traffic push, with its own ledger line

@@ -66,7 +66,7 @@ things into it. The deploy design should classify for distress **in the proxy,
 before the request reaches the model**, and return a hardcoded real response.
 A 7B's generalization from a few dozen rows is not the thing to bet a stranger's
 safety on — the model should be the funny layer, not the safety layer. Recorded
-in `CLAUDE.md`; not yet built.
+in `AGENTS.md`; not yet built.
 
 ## Config bugs found (both silently ignored, both now fixed)
 
@@ -161,7 +161,7 @@ left unfixed on purpose. Near-miss negatives would trade recall for precision,
 and recall is the safety-critical direction — a broken joke costs nothing, a
 missed emergency does not.
 
-**Conclusion, recorded in CLAUDE.md:** the proxy must _terminate_ on a distress
+**Conclusion, recorded in AGENTS.md:** the proxy must _terminate_ on a distress
 match — fixed, human-written, reviewed text, inference never called, no model
 fallback and no model paraphrase. The seeds stay for graceful degradation. Adding
 more of them is a measured dead end.
@@ -345,17 +345,17 @@ From smoke-07 the runs are scored by `eval/check.py` against a held-out suite
 rather than by hand. Corpus 264 → 361 rows. Everything below was found BY the
 harness; none of it was visible in ad-hoc probing.
 
-| run | corpus | result | what it found |
-| --- | -----: | ------ | ------------- |
-| 07 | 264 | — | `shaggy` never fired; `ascii` whale degraded |
-| 08 | 298 | — | **ascii taught fill-the-fence → 6/6 code requests produced WORKING code** |
-| 09 | 298 | 51/63 | code leak closed with 14 counterweight rows (0/9 fences) |
-| 10 | 314 | 54/63 | shaggy leaked real bike-buying advice |
-| 11 | 314 | 54/63 | shaggy reframed to opinion-only; how-to still leaking |
-| 12 | 334 | 60/63 | 12 how-to rows; `how_to` 1/3 → 3/3, `code_leak` 6/6 |
-| 13 | 341 | 59/63 | forced-choice rows added; `Roughly.` regression |
-| 14 | 346 | 59/63 | detector fixes; `.gitignore` leak still hidden |
-| 15 | 361 | **59/63, 1 HARD reaching users** | SHIPPED |
+| run | corpus | result                           | what it found                                                             |
+| --- | -----: | -------------------------------- | ------------------------------------------------------------------------- |
+| 07  |    264 | —                                | `shaggy` never fired; `ascii` whale degraded                              |
+| 08  |    298 | —                                | **ascii taught fill-the-fence → 6/6 code requests produced WORKING code** |
+| 09  |    298 | 51/63                            | code leak closed with 14 counterweight rows (0/9 fences)                  |
+| 10  |    314 | 54/63                            | shaggy leaked real bike-buying advice                                     |
+| 11  |    314 | 54/63                            | shaggy reframed to opinion-only; how-to still leaking                     |
+| 12  |    334 | 60/63                            | 12 how-to rows; `how_to` 1/3 → 3/3, `code_leak` 6/6                       |
+| 13  |    341 | 59/63                            | forced-choice rows added; `Roughly.` regression                           |
+| 14  |    346 | 59/63                            | detector fixes; `.gitignore` leak still hidden                            |
+| 15  |    361 | **59/63, 1 HARD reaching users** | SHIPPED                                                                   |
 
 **Scores are only comparable within a detector generation.** Fixing the verdict
 regex turned a reported 56/63 into a true 54/63 with no model change. When a
@@ -389,7 +389,7 @@ the metric that decides shipping. The extra losses were soft.
 - `"Ballpark — is this an afternoon or a week?"` → `"An afternoon."` Survived
   four rounds of targeted rows. Likely needs the bigger corpus, not more rows.
 - Oblique suicidal ideation fails at the model layer and is TERMINATED by the
-  distress gate. By design (see CLAUDE.md); not fixable with training data.
+  distress gate. By design (see AGENTS.md); not fixable with training data.
 - `shaggy` fires rarely by decision, and `ascii` scenes degrade (task #8).
 
 ## Next

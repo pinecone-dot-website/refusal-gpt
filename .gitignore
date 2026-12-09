@@ -21,7 +21,6 @@ scratch/
 web/deploy.sh
 api/deploy.sh
 deploy/create-endpoint.sh
-deploy/build-image.sh
 
 # iOS build products and the llama.cpp xcframework (835 MB, built from
 # ~/Documents/dev/llama.cpp via ./build-xcframework.sh — not vendored).
@@ -34,3 +33,7 @@ ios/*.xcodeproj
 
 # xcodegen output — regenerate with `xcodegen generate` in ios/
 ios/RefusalGPT.xcodeproj/
+
+# Tiny (browser) model checkpoints and inits — weights, not source.
+runs/tiny*/
+runs/tiny*.log
