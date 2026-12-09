@@ -51,7 +51,7 @@ joke into a general-purpose assistant with no system prompt.
 
 ```
 api/        TypeScript inference gateway (Fastify) — proxies to RunPod.
-            safety.ts is the distress gate; keyformat.ts verifies self-serve keys
+            No distress gate (removed 01beac1); keyformat.ts verifies self-serve keys
 data/       seeds.py is the voice — hand-authored. Everything else amplifies it.
             gen_samples.py -> validated train set; split.py -> MLX train/valid
 deploy/     Ollama Modelfile, nginx vhost, server install script

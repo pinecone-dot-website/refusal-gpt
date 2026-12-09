@@ -3,6 +3,11 @@
 
 # Safety, on a public site
 
+> ⚠️ **Status 2026-12-08: the gateway gate described below was REMOVED** in 01beac1
+> (2026-09-04, `api/src/safety.ts` deleted). Every message reaches the model. Read the
+> "BUILT and live" passages as history. The patterns still live in `deploy/serve.py`
+> and the iOS twins.
+
 **Distress rows are training data, not decoration.** This model gets a public URL and
 strangers will type real things into it. Genuine distress, a medical emergency, someone
 scared or hurt — the bit drops instantly and completely and it answers like a person.

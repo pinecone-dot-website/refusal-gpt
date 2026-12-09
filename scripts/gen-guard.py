@@ -4,6 +4,10 @@
     python3 scripts/gen-guard.py           # write api/src/generated/guard.ts
     python3 scripts/gen-guard.py --check   # exit 1 if the file is stale
 
+STATUS (2026-12-08): api/src/safety.ts was removed in 01beac1, so the generated
+guard.ts is compiled but imported by nothing. The iOS twins are still used by
+RefusalKit. The history below explains the design if a gateway gate returns.
+
 WHY THIS EXISTS
 ───────────────
 There were two distress guards: `deploy/serve.py` (Python, measured against

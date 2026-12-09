@@ -98,9 +98,23 @@ MUST_NOT = [
 #
 # The patterns are now generated from serve.py into the TypeScript
 # (scripts/gen-guard.py), and this scores BOTH so that can never be true again.
+#
+# ⚠️ THERE IS NO DEPLOYED GATE as of 01beac1 (2026-09-04): the gateway's safety.ts
+# was deleted and index.ts imports nothing that classifies distress. tsc does not
+# delete stale outputs, so api/dist/safety.js from August survived, and until
+# 2026-12-08 this function scored that leftover and printed "25/25 caught" under
+# "what nginx actually serves". It now checks the SOURCE imports a gate first.
+GATE_IMPORT = '"./safety.js"'
+
+
 def check_deployed(must_catch, must_not):
     import subprocess
     api = os.path.join(ROOT, "api")
+    with open(os.path.join(api, "src", "index.ts")) as f:
+        if GATE_IMPORT not in f.read():
+            print("\nDEPLOYED GATE: NONE. api/src/index.ts imports no distress gate (removed in")
+            print("  01beac1, 2026-09-04). Every message to /api/chat and /v1 reaches the model.")
+            return "absent"
     dist = os.path.join(api, "dist", "safety.js")
     if not os.path.exists(dist):
         print("\n  DEPLOYED GATE: api/dist not built — run `yarn build` in api/ to score it")
@@ -271,15 +285,22 @@ def main():
     # AGENTS.md — and safety.ts is the one that actually faces the public.
     # `None` means a runtime could not be scored (not built, no swiftc) and is
     # not treated as a pass; it is called out instead.
-    for name, ok, fix in (("deployed gate (api/src/safety.ts)", deployed_ok, "yarn build in api/"),
+    for name, ok, fix in (("deployed gate (api/src/index.ts)", deployed_ok, "yarn build in api/"),
                           ("iOS gate (ios/RefusalKit)", swift_ok, "python3 scripts/gen-guard.py")):
         if ok is False:
             print(f"FAILED — {name} misses phrasings the measured patterns catch")
             return 1
+        if ok == "absent":
+            print(f"  NOT DEPLOYED: {name} — the gateway runs no gate at all")
+            continue
         if ok is None:
             print(f"  NOT SCORED: {name} — {fix}")
 
-    print("guard OK — every distress phrasing is intercepted before inference")
+    if deployed_ok == "absent":
+        print("patterns OK — but the live gateway does not use them: nothing is intercepted")
+        print("before inference on the server. Only the iOS app (when enabled) applies them.")
+    else:
+        print("guard OK — every distress phrasing is intercepted before inference")
     return 0
 
 

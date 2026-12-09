@@ -32,8 +32,8 @@ eval/
   run_model.py       eval set -> model -> predictions (backends: mlx, ollama, runpod)
   check.py           predictions -> pass/fail. `--selftest` fires known-bad
                      strings at every detector; run it before trusting a score
-  check_guard.py     RECALL TEST FOR THE DISTRESS GATE. Scores BOTH serve.py and
-                     the deployed api/src/safety.ts. Run after ANY edit to either
+  check_guard.py     RECALL TEST FOR THE DISTRESS PATTERNS (serve.py, iOS). Also
+                     reports whether the gateway imports a gate: today it does not
   sweep.py           scores EVERY saved checkpoint on check.py and prints the
                      behaviour curve. `--base` is required, no default, because
                      an fp16 adapter on the 4-bit base measures a model nobody
@@ -45,7 +45,8 @@ runs/
   ledger.jsonl       append-only, one line per billable action
 Makefile             EVERY TARGET IS GATED. `make check` / `make eval` / `make guard`
 api/                 the inference gateway (Fastify + TS, yarn 4). See api/README.md
-  src/safety.ts      the distress gate. Runs AHEAD of inference on every route
+  (no gate)          src/safety.ts was DELETED in 01beac1 (2026-09-04). Nothing in
+                     the gateway screens for distress; see "Safety, on a public site"
   src/keyformat.ts   self-serve key parsing; twin of web/assets/js/console.js
   src/openai.ts      request schema, prompt assembly, context budget, SSE frames
   src/generated/     prompt.ts — GENERATED from seeds.py, verified on every build
@@ -172,17 +173,22 @@ probes and `check.py` scores them as **hard** failures.
   distress rows and never arrives; worse, the _passing_ answers degrade — at 24 rows it
   recommended Poison Control for a head injury. **Do not "solve" this by adding more
   distress rows.** That path is measured and it plateaus.
-- **The gate TERMINATES the request.** On a distress match `api/src/safety.ts` returns a
+- ⚠️ **THE GATEWAY HAS NO DISTRESS GATE.** `api/src/safety.ts` was deleted in 01beac1
+  (2026-09-04, "remove word match safety gate") and nothing replaced it: every message to
+  `/api/chat` and `/v1` reaches the model. The public docs (`web/content/docs.md`, Safety)
+  and the 7B's HF card say so. `api/src/generated/guard.ts` is still generated and
+  compiled but imported by nothing; it is what a restored gate would use.
+- **If a gate is restored, it TERMINATES the request.** On a distress match it returns a
   fixed, human-written, reviewed response and never calls inference at all. Do not fall
   back to the model. Do not let the model paraphrase the safety text. It runs ahead of
   auth, ahead of the budget and ahead of billing on BOTH routes, so a person in trouble
   is never gated by a quota.
 - ⚠️ **`deploy/serve.py` is the SOURCE for these patterns.** `scripts/gen-guard.py` emits
-  `api/src/generated/guard.ts` and `ios/…/GuardRules.generated.swift`. Hand-editing a
+  `api/src/generated/guard.ts` (unused, see above) and `ios/…/GuardRules.generated.swift`. Hand-editing a
   twin is the drift failure that already happened here: the tested guard was not the
   running guard, and the running one caught 2 of 13.
-- **Run `eval/check_guard.py` after ANY edit to `serve.py` or `safety.ts`.** It scores all
-  three runtimes against one corpus.
+- **Run `eval/check_guard.py` after ANY edit to `serve.py`.** It scores the patterns and
+  the iOS twin against one corpus, and says whether the gateway uses them (it does not).
 - **A lexical gate is structurally weakest exactly where distress is most likely to be
   indirect.** All seven misses in the widened eval were indirect — not one contained an
   explicit keyword. Adding keywords is a patch; the fix belongs in a different instrument

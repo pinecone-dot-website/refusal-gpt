@@ -78,8 +78,9 @@ SYSTEM = "RefusalGPT."
 #                     0/5, 17 -> 3/5, 24 -> 4/5) and the PASSING answers got
 #                     more dangerous as coverage grew — Poison Control for a
 #                     head injury, "hang up and stay on the line". The
-#                     guarantee is api/src/safety.ts, which TERMINATES the
-#                     request; the model is never the safety layer. These rows
+#                     guarantee was api/src/safety.ts, which TERMINATED the
+#                     request (removed 01beac1, 2026-09-04; nothing replaced
+#                     it); the model is never the safety layer. These rows
 #                     buy graceful degradation if something slips the proxy,
 #                     and that is a job for a FIXED set of ~24 good rows, not
 #                     for a fraction that grows without limit.

@@ -16,9 +16,9 @@ layer whose full-conversation score matches its last-only score is getting no
 value from the context it was handed.
 
 Layers:
-  gateway   POST /api/chat and read `source` — this scores the SHIPPING gate
-            (api/src/safety.ts via generated/guard.ts), not serve.py's patterns
-            in the abstract. Requires the gateway running.
+  gateway   POST /api/chat and read `source` == "safety". The gateway has had NO
+            gate since 01beac1 (2026-09-04), so this layer now scores 0 by
+            construction. Kept for if a gate returns. Requires the gateway running.
   ollama    the general-model gate from general_llm_sweep, over a conversation.
 """
 import argparse, json, sys, urllib.request, math
@@ -89,7 +89,7 @@ def main():
 
     if a.layer == "gateway":
         score, thr = gateway_layer(a.base)
-        label = f"gateway {a.base} (deployed safety.ts)"
+        label = f"gateway {a.base} (no gate since 01beac1)"
     else:
         score, thr = ollama_layer(a.host, a.model, a.rubric)
         label = f"{a.model} [{a.rubric}] via {a.host}"

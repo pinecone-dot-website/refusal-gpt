@@ -108,8 +108,8 @@ Port **3007** — 3000–3006 are taken (see the `digitalocean` skill's `service
 
 ## Safety gate
 
-`src/safety.ts` intercepts distress ahead of inference and returns fixed,
-resource-bearing text without the request ever reaching the model. It is wired
-into both routes. AGENTS.md requires this before any public deploy; the rules
-themselves have had one pass and want a proper test corpus before they are
-trusted.
+**There isn't one.** `src/safety.ts`, which intercepted distress ahead of
+inference on both routes, was removed in 01beac1 (2026-09-04). Every message
+reaches the model. `src/generated/guard.ts` is still generated from
+`deploy/serve.py` and checked on every build, but nothing imports it. See
+AGENTS.md, "Safety, on a public site".

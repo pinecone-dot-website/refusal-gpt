@@ -591,7 +591,7 @@
     var canned = false;
     var lite = false;
     // Which model answered: the server's `source` ("server" = the GPU model,
-    // "fallback", "safety", ...), "fallback" for our own canned line, or "browser"
+    // "fallback", "rate_limited", ...), "fallback" for our own canned line, or "browser"
     // when the tiny model answered. Stored on the message and set as data-source on
     // the turn, so a transcript says which model said what.
     var source = "fallback";

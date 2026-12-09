@@ -2,9 +2,8 @@
  * refusal-gpt-api — the inference gateway in front of RefusalGPT.
  *
  * It does NOT run a model. The droplet has ~350 MB free and a 7B needs ~6 GB.
- * This authenticates callers, enforces limits, intercepts distress, proxies to
- * a RunPod serverless worker, and shapes what comes back into something an
- * OpenAI SDK recognises.
+ * This authenticates callers, enforces limits, proxies to a RunPod serverless
+ * worker, and shapes what comes back into something an OpenAI SDK recognises.
  *
  * Two surfaces, on purpose:
  *
@@ -18,8 +17,10 @@
  *              the one joke this site cannot make. The honesty lives in the
  *              `source` field and in /healthz, not in a 500 to a visitor.
  *
- * Ahead of both sits the distress gate. See safety.ts for why it is here and
- * not in the weights.
+ * NO DISTRESS GATE. safety.ts was removed in 01beac1 (2026-09-04); every message
+ * reaches the model. generated/guard.ts is still built and imported by nothing.
+ * AGENTS.md, "Safety, on a public site", has the history and the rules for
+ * putting one back.
  */
 import Fastify from "fastify";
 import { config } from "./config.js";
