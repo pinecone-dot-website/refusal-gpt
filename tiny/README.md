@@ -8,7 +8,9 @@ Architecture, tokenizer, trainer and JS runtime are Aquarium's (GuppyLM fork,
 Started 2026-12-08. **Wired into the site 2026-12-08** with r1 step-6000
 (`web/static/tiny/model/refusal-tiny.bin`, sha256 e639b55d…).
 Published 2026-12-08 as `tiny/` in [postpostmodern/refusal-7b](https://huggingface.co/postpostmodern/refusal-7b/tree/main/tiny)
-(commit 1b70547; release folder built in `runs/tiny-r1/hf/`). Not yet deployed at time of writing.
+(commit 1b70547; release folder built in `runs/tiny-r1/hf/`).
+Its data is in [postpostmodern/refusal-gpt-data](https://huggingface.co/datasets/postpostmodern/refusal-gpt-data)
+(configs `tiny_distilled` and `tiny_train`, built by `tiny/export_hf.py`). Not yet deployed at time of writing.
 
 ## Pipeline
 
@@ -23,6 +25,7 @@ python3 tiny/build_train.py        -> tiny/data/train.jsonl (Aquarium dialogue f
   tools/aquarium/export_web.py CKPT --out web/static/tiny/model       (int8 for the browser)
   tools/aquarium/export_web.py CKPT --fake-quant X.pt                 (what the browser runs, as a .pt)
 (guppylm uv env) python3 tiny/eval_tiny.py X.pt  ->  python3 eval/check.py --pred ...
+python3 tiny/export_hf.py OUTDIR    -> tiny/distilled.jsonl + tiny/train.jsonl for the HF dataset
 ```
 
 guppylm uv env: `uv run --python 3.10 --with torch==2.14.1 --with tokenizers==0.23.3 --with numpy==2.2.6`.
